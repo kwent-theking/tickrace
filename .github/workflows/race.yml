@@ -1,0 +1,84 @@
+# Looks for new builds every day. When a server has one, all of them race again on one machine, and the results
+# and the site are updated. Started by hand it always races.
+name: race
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      rounds:
+        description: Rounds
+        default: "3"
+permissions:
+  contents: read
+concurrency: race
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      go: ${{ steps.look.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: look
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          if python3 -m tickrace check || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+  race:
+    needs: look
+    if: needs.look.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      # The servers are other people's programs, so this job can write nowhere.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - run: rustup update stable && rustup default stable
+      - name: Race
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TICKRACE_WHERE: GitHub Actions
+          ROUNDS: ${{ inputs.rounds || '3' }}
+        run: python3 -m tickrace run --rounds "$ROUNDS" --history results/history.json --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs
+          path: work/logs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results
+  keep:
+    needs: race
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: results
+          path: results
+      - name: Keep the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git commit -m "Results of $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Update the site
+        run: gh workflow run site.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

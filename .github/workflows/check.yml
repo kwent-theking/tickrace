@@ -1,0 +1,21 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable && rustup default stable
+      - run: cargo fmt --check
+        working-directory: bots
+      - run: cargo clippy --release --locked -- -D warnings
+        working-directory: bots
+      - run: cargo test --release --locked
+        working-directory: bots
+      - run: python3 -m unittest discover tests

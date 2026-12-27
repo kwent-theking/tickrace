@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>TickRace</title>
+<meta name="claude:search" content="TickRace, a benchmark of Minecraft servers. It compares how fast each server software starts, makes new land, and copes with many players and mobs, with CPU and RAM use. Looks like a pixel race track under a blue sky, with bars made of blocks.">
+<meta name="description" content="The same race for every Minecraft server: start-up, new land, crowds and mobs, measured on one machine.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#93cdff,#101f45);--ink:light-dark(#10202e,#eef4ff);--soft:light-dark(#35516a,#a9bbdd);--bg:light-dark(#fff,#131712);--text:light-dark(#1a2116,#eaf0e4);--mute:light-dark(#566050,#a3ae9b);--line:light-dark(#dfe5da,#2c332a);--bar:light-dark(#4d9a35,#5fae45);--bar2:light-dark(#3f8429,#4f9a37);--lane:light-dark(#ffffff66,#ffffff14);--dirt:light-dark(#86603f,#4a3422);--dirt2:light-dark(#775335,#3e2b1b);--grass:light-dark(#5daa3f,#3f7d2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",Rubik,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,60px)}h2{font-size:clamp(28px,4vw,40px)}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto;display:grid;gap:22px}
+#top{background:var(--sky);color:var(--ink);padding-bottom:0}#top p{color:var(--soft)}#top .in{gap:16px}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:baseline}nav b{font:700 24px "Pixelify Sans",sans-serif;margin-right:auto}nav a{padding:10px 0}
+.track{display:grid;gap:6px;margin-top:10px}
+.lane{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:12px;background:var(--lane);padding:0 12px;height:44px}
+.lane b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run{position:relative;height:28px;margin-right:78px}.run i{position:absolute;inset:0 auto 0 0;width:var(--w);transform-origin:left}
+.run span{position:absolute;left:calc(var(--w) + 8px);top:2px;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+.blocks{background:repeating-linear-gradient(90deg,var(--bar) 0 14px,var(--bar2) 14px 28px)}
+.ground{height:46px;margin:22px calc(-1*max(5vw,16px)) 0;background:linear-gradient(var(--grass) 0 14px,transparent 14px),repeating-linear-gradient(90deg,var(--dirt) 0 16px,var(--dirt2) 16px 32px)}
+button{font:500 16px Rubik,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--sky);cursor:pointer;justify-self:start}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+.event{border-top:1px solid var(--line)}.event:first-of-type{border:0}
+.find{font-size:18px}.mute{color:var(--mute);font-size:15px}
+.rows{display:grid;gap:4px}.row{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:5px 0}
+.row .run{height:24px;margin-right:84px}.row .run span{top:0}.row b{font-weight:500}.row small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;text-align:right;min-width:220px}
+.row .no{color:var(--mute);grid-column:2/-1;font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mute)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+pre{overflow-x:auto;background:light-dark(#f0f4ec,#1d231b);padding:16px;margin:0;font-size:14px;line-height:1.6}
+code{overflow-wrap:anywhere}select{font:16px Rubik,sans-serif;min-height:44px;padding:0 10px;color:inherit;background:var(--bg);border:1px solid var(--mute)}
+.small{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}.small svg{width:100%;height:70px;display:block;overflow:visible}
+footer{background:var(--dirt);color:#fff}footer p{max-width:80ch}
+.go i{animation:go var(--t) linear both}.go span{animation:show .15s var(--t) both}
+@keyframes go{from{transform:scaleX(0)}}@keyframes show{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.go i,.go span{animation:none}}
+@media(max-width:640px){.lane,.row{grid-template-columns:92px minmax(0,1fr)}.lane{padding:0 8px;gap:8px}.lane b,.row b{font-size:15px;line-height:1.2}.row small{grid-column:2;text-align:left;min-width:0}.run,.row .run{margin-right:64px}}
+</style>
+</head>
+<body>
+<header class="band" id="top"><div class="in">
+<nav><b>TickRace</b><a href="#explore">Results</a><a href="#world">Fast or unfinished?</a><a href="#self">Run it yourself</a></nav>
+<h1>Which Minecraft server is fastest?</h1>
+<p id="lead">Loading the last race.</p>
+<div class="track" id="start" role="img" aria-label="How long each server takes until you can play"></div>
+<button id="again" type="button">Replay the start</button>
+</div><div class="ground"></div></header>
+<main id="main"></main>
+<section class="band event" id="world"><div class="in"><h2>Fast, or unfinished?</h2>
+<p>A server that leaves parts of the game out has less to do. So the race also looks at what the players got: is it the world that vanilla makes from the same seed, and do the mobs really move?</p>
+<div class="wide" id="truth"></div><p class="mute" id="truthnote"></p></div></section>
+<section class="band event" id="history"><div class="in"><h2>Race by race</h2>
+<p>When a server publishes a new build, all of them race again. The machines differ a little from race to race, so look at the direction, not at small steps.</p>
+<div><label for="metric" class="mute">Show </label><select id="metric"></select></div><div class="small" id="lines"></div></div></section>
+<section class="band event" id="self"><div class="in cols">
+<div class="in" style="margin:0"><h2>Run it yourself</h2><p>Don't believe this page: repeat the race. One command downloads the servers, races them and writes the same file this page reads. It needs Linux, Python 3.11, Java 25, Rust and 4 CPU cores.</p>
+<pre><code>git clone https://github.com/kwent-theking/tickrace
+cd tickrace
+python3 -m tickrace run --accept-eula</code></pre></div>
+<div class="in" style="margin:0"><h2>How it stays fair</h2><p>One machine, one server at a time, each with its newest public build and its own default settings. All of them get the same seed, view distance and players, and the players run on separate CPU cores. Nothing is taken from a server's own reports.</p>
+<p><b>The author contributes to Horizon,</b> one of the servers here. The code and every single run are open, including the ones that Horizon loses. <a href="https://github.com/kwent-theking/tickrace/blob/main/docs/rules.md">All the rules</a></p></div>
+</div></section>
+<section class="band event"><div class="in"><h2>The servers</h2><div class="wide" id="builds"></div><p class="mute" id="machine"></p></div></section>
+<footer class="band"><div class="in"><p>TickRace is open source under the MIT licence. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const n=(v,d=0)=>Number(v).toLocaleString("en",{minimumFractionDigits:d,maximumFractionDigits:d});
+const mid=(s,e,k)=>s.results?.[e]?.[k]?.median;
+const why=(s,e)=>s.failed||s.runs?.[e]?.find(r=>r.failed)?.failed||"no result";
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
+const EVENTS=[
+ {id:"explore",name:"New land",key:"chunks_per_s",best:"high",what:"24 players fly outwards and the server has to make the world in front of them. More new chunks a second means a longer, smoother flight.",
+  show:v=>n(v)+" /s",more:s=>`${n(mid(s,"explore","tps_beat"),1)} TPS, ${n(mid(s,"explore","cpu_ms_per_chunk"),1)} ms CPU a chunk`,
+  find:(a,z)=>`${a.title} makes ${n(a.v)} new chunks a second, ${z.title} ${n(z.v)}.`},
+ {id:"crowd",name:"Crowd",key:"cpu_cores",best:"low",what:"100 players move about near the spawn. 20 TPS is full speed. While everyone holds it, the server that needs less CPU has more room to grow.",
+  show:v=>n(v,2)+" cores",more:s=>`${n(mid(s,"crowd","tps_beat"),1)} TPS, ${n(mid(s,"crowd","ram_mb"))} MB RAM`,
+  find:(a,z,all)=>{const slow=all.filter(s=>mid(s,"crowd","tps_beat")<19.5).map(s=>s.title);return `${a.title} carries 100 players with ${n(a.v,2)} CPU cores, ${z.title} needs ${n(z.v,2)}. `+(slow.length?`${list(slow)} can't hold 20 TPS.`:"All of them hold 20 TPS.")}},
+ {id:"mobs",name:"Mobs",key:"cpu_cores",best:"low",what:"2,000 cows, sheep, pigs and zombies share one platform. Compare it with the share of mobs that really move, in the next part.",
+  show:v=>n(v,2)+" cores",more:s=>`${n(mid(s,"mobs","tps_beat"),1)} TPS, ${n(mid(s,"mobs","ram_mb"))} MB RAM`,
+  find:(a,z,all)=>{const slow=all.filter(s=>mid(s,"mobs","tps_beat")<19.5).map(s=>`${s.title} (${n(mid(s,"mobs","tps_beat"),1)})`);return `${a.title} needs ${n(a.v,2)} CPU cores for them, ${z.title} ${n(z.v,2)}. `+(slow.length?`Below 20 TPS: ${list(slow)}.`:"All of them hold 20 TPS.")}}];
+const sorted=(all,e,k,best)=>all.map(s=>({...s,v:mid(s,e,k)})).sort((a,b)=>(a.v===undefined)-(b.v===undefined)||(best==="low"?a.v-b.v:b.v-a.v));
+function draw(d,history){
+ const all=Object.entries(d.servers).map(([id,s])=>({id,...s}));
+ const start=sorted(all,"start","playable_s","low"),ran=start.filter(s=>s.v!==undefined),slowest=Math.max(...ran.map(s=>s.v));
+ const day=new Date(d.date).toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"});
+ $("lead").textContent=`From an empty folder to a player who sees the world around them: ${ran[0].title} takes ${n(ran[0].v,1)} seconds, ${ran.at(-1).title} ${n(ran.at(-1).v,1)}. Raced on ${day}.`;
+ $("start").innerHTML=start.map(s=>`<div class="lane"><b>${esc(s.title)}</b>${s.v===undefined?`<small>${esc(why(s,"start"))}</small>`:`<div class="run" style="--w:${s.v/slowest*100}%;--t:${s.v/5}s"><i class="blocks"></i><span>${n(s.v,1)} s</span></div>`}</div>`).join("");
+ $("again").onclick=()=>{const t=$("start");t.classList.remove("go");void t.offsetWidth;t.classList.add("go")};
+ $("main").innerHTML=EVENTS.map(e=>{
+  const rows=sorted(all,e.id,e.key,e.best),ok=rows.filter(s=>s.v!==undefined),most=Math.max(...ok.map(s=>s.v));
+  return `<section class="band event" id="${e.id}"><div class="in"><h2>${e.name}</h2>${ok.length?`<p class="find">${esc(e.find(ok[0],ok.at(-1),ok))}</p>`:""}<p class="mute">${e.what}</p><div class="rows">`+rows.map(s=>{
+   if(s.v===undefined)return `<div class="row"><b>${esc(s.title)}</b><div class="no">Did not finish: ${esc(why(s,e.id))}</div></div>`;
+   const r=s.results[e.id][e.key];
+   return `<div class="row" title="${esc(`${s.title}: rounds from ${e.show(r.min)} to ${e.show(r.max)}`)}"><b>${esc(s.title)}</b><div class="run" style="--w:${s.v/most*100}%"><i class="blocks"></i><span>${e.show(s.v)}</span></div><small>${esc(e.more(s))}</small></div>`}).join("")+"</div></div></section>"}).join("");
+ const pct=v=>n(v*100,1)+" %",count=d.events.mobs?.mobs;
+ $("truth").innerHTML="<table><tr><th>Server</th><th class=n>Same world as vanilla</th><th class=n>Mobs that move</th><th>Good to know</th></tr>"+all.map(s=>{const m=mid(s,"mobs","moved");return `<tr><td>${esc(s.title)}</td><td class=n>${s.world?.same!=null?pct(s.world.same):"unknown"}</td><td class=n>${m===undefined?"unknown":n(m)}</td><td>${esc(s.note)}</td></tr>`}).join("")+"</table>";
+ $("truthnote").textContent=`Vanilla's own row compares two starts of vanilla, so it is the best score there is. ${count?`The mobs that live around the spawn anyway are counted too, so more than ${n(count)} can move.`:""}`;
+ $("builds").innerHTML="<table><tr><th>Server</th><th>Build</th><th>Minecraft</th><th>Written in</th></tr>"+all.map(s=>`<tr><td><a href="${esc(s.home)}">${esc(s.title)}</a></td><td>${esc(s.build)}</td><td>${esc(s.minecraft)}</td><td>${esc(s.language)}</td></tr>`).join("")+"</table>";
+ const m=d.machine;
+ $("machine").textContent=`${m.cpu}; ${m.server_cores} cores for the server, ${m.bot_cores} for the players; ${n(m.ram_gb)} GB RAM; Java ${m.java} with ${m.java_heap} heap. The middle of ${d.rounds} rounds. Point at a bar to see the lowest and highest round.`;
+ const M=[["start.playable_s","seconds to play",1],["explore.chunks_per_s","new chunks a second",0],["crowd.cpu_cores","CPU cores for 100 players",2],["mobs.cpu_cores","CPU cores for the mobs",2],["start.ram_mb","MB of RAM with one player",0]];
+ if(!history||history.length<2){$("history").hidden=true;return}
+ $("metric").innerHTML=M.map(([k,t])=>`<option value="${k}">${t}</option>`).join("");
+ const lines=()=>{const [k,,dec]=M.find(x=>x[0]===$("metric").value);const top=Math.max(...history.flatMap(h=>Object.values(h.servers).map(s=>s[k]??0)));
+  $("lines").innerHTML=all.map(s=>{const p=history.map((h,i)=>[i/(history.length-1)*200,h.servers[s.id]?.[k]]).filter(q=>q[1]!=null);if(!p.length)return"";const y=v=>66-v/top*60;
+   return `<div><b>${esc(s.title)}</b> <span class="mute">${n(p.at(-1)[1],dec)}</span><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 66H200" stroke="var(--line)" vector-effect="non-scaling-stroke"/><polyline points="${p.map(q=>q[0].toFixed(1)+","+y(q[1]).toFixed(1)).join(" ")}" fill="none" stroke="var(--bar)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`}).join("")};
+ $("metric").onchange=lines;lines();
+}
+const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+Promise.all([window.RACE??get("latest.json"),window.RACE?null:get("history.json").catch(()=>null)]).then(([d,h])=>draw(d,h)).catch(()=>{$("lead").textContent="The results could not be loaded. Please reload the page."});
+}
+</script>
+</body>
+</html>
