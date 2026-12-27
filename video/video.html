@@ -1,0 +1,91 @@
+<!DOCTYPE html><meta charset=utf-8><style>body{margin:0;background:#000}</style><canvas id=c width=2560 height=1440></canvas><script>
+const W=2560,H=1440,FPS=60,c=document.getElementById('c'),g=c.getContext('2d',{alpha:false});
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out3=x=>1-(1-clamp(x))**3,back=x=>{x=clamp(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2},lerp=(a,b,t)=>a+(b-a)*t;
+const num=(v,d=0)=>Number(v).toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});
+const WHITE='#ffffff',GRAY='#aaaaaa',GOLD='#ffaa00',YEL='#ffff55',GREEN='#80ff20',AQUA='#55ffff';
+const img=s=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>j(Error('no '+s));i.src=s});
+const cv=(w,h)=>{const o=new OffscreenCanvas(w,h),x=o.getContext('2d');x.imageSmoothingEnabled=false;return[o,x]};
+const T={},ORDER=['steelmc','horizon','pumpkin','vanilla','fabric','paper','purpur','folia'];
+const LOOK={horizon:['item/clock_00','yellow'],steelmc:['item/iron_ingot','white'],pumpkin:['*block/pumpkin_side,block/pumpkin_top','red'],vanilla:['*block/grass_block_side,block/grass_block_top','xp'],fabric:['*block/loom_side,block/loom_top','pink'],paper:['item/paper','blue'],purpur:['*block/purpur_block,block/purpur_block','purple'],folia:['*block/oak_leaves,block/oak_leaves','green']};
+let D,S,FONT,GW=[],TL,NAME;
+// the game's own font: ascii.png, 8 x 8 cells, glyph width = last used column + 1
+const colored={};
+function sheet(col){if(colored[col])return colored[col];const[o,x]=cv(128,128);x.drawImage(FONT,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,128,128);return colored[col]=o}
+const width=(s,k)=>{let w=0;for(const ch of s)w+=(GW[ch.charCodeAt(0)]??6);return(w-1)*k};
+const dark=col=>{const n=parseInt(col.slice(1),16);return'#'+[16,8,0].map(q=>((n>>q&255)>>2).toString(16).padStart(2,'0')).join('')};
+function text(s,x,y,k,o={}){s=String(s);const w=width(s,k);x-=o.a=='c'?w/2:o.a=='r'?w:0;x=Math.round(x);y=Math.round(y);const col=o.c||WHITE;g.imageSmoothingEnabled=false;
+ for(const[sh,d]of o.flat?[[sheet(col),0]]:[[sheet(dark(col)),k],[sheet(col),0]]){let p=x+d;for(const ch of s){const i=ch.charCodeAt(0);if(i!=32)g.drawImage(sh,(i&15)*8,(i>>4)*8,8,8,p,y+d,8*k,8*k);p+=(GW[i]??6)*k}}return w}
+const pic=(i,x,y,w,h)=>{g.imageSmoothingEnabled=false;g.drawImage(i,Math.round(x),Math.round(y),w,h)};
+const box=(x,y,w,h,a=.5)=>{g.fillStyle=`rgba(0,0,0,${a})`;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+// a boss bar, 182 x 5
+function bar(col,x,y,k,f){const xp=col=='xp',b=T[xp?'xpb':col+'b'],p=T[xp?'xpp':col+'p'],n=Math.round(182*clamp(f));pic(b,x,y,182*k,5*k);if(n)g.drawImage(p,0,0,n,5,Math.round(x),Math.round(y),n*k,5*k)}
+const icon=(id,x,y,k)=>pic(T['i'+id],x,y,16*k,16*k);
+function nine(i,x,y,w,h,k,b=4){const W0=i.width,H0=i.height,B=b*k;g.imageSmoothingEnabled=false;x=Math.round(x);y=Math.round(y);for(const[sx,sw,dx,dw]of[[0,b,0,B],[b,W0-2*b,B,w-2*B],[W0-b,b,w-B,B]])for(const[sy,sh,dy,dh]of[[0,b,0,B],[b,H0-2*b,B,h-2*B],[H0-b,b,h-B,B]])g.drawImage(i,sx,sy,sw,sh,x+dx,y+dy,dw,dh)}
+// an advancement toast that slides in from the right edge xr of an area
+function toast(id,head,line,t,d,xr,y,k,clip){const q=t<.4?out3(t/.4):t>d-.4?out3((d-t)/.4):1;if(t<0||t>d)return;const w=Math.max(160*k,width(line,k)+38*k,width(head,k)+38*k),x=xr-w*q;g.save();if(clip){g.beginPath();g.rect(...clip);g.clip()}nine(T.toast,x,y,w,32*k,k);icon(id,x+8*k,y+8*k,k);text(head,x+30*k,y+7*k,k,{c:YEL});text(line,x+30*k,y+18*k,k);g.restore()}
+const boss=(name,sub,col,f)=>{const k=5,w=182*k;box(W/2-w/2-40,18,w+80,sub?176:120,.45);text(name,W/2,38,6,{a:'c'});bar(col,W/2-w/2,104,k,f);if(sub)text(sub,W/2,146,4,{a:'c',c:'#e0e0e0'})};
+const film=async(n,i)=>{const F=D.films[n];return img(`f/${n}/${String(clamp(Math.floor(i),0,F-1)+1).padStart(5,'0')}.jpg`)};
+const med=(id,e,k)=>D.servers[id].results[e][k].median;
+const smooth=(s,t,k)=>{let a=0,n=0;for(const q of s){const w=Math.exp(-(((q.t-t)/.45)**2));a+=q[k]*w;n+=w}return n?a/n:0};
+const hotbar=(k,y,upto,sel)=>{const x=W/2-91*k;pic(T.hotbar,x,y,182*k,22*k);ORDER.forEach((id,i)=>{const q=back((upto-i)*1.2);if(upto>i){const r=16*k*q;pic(T['i'+id],x+(3+i*20)*k+8*k-r/2,y+3*k+8*k-r/2,r,r)}});if(sel!=null)pic(T.sel,x+(sel*20-1)*k,y-k,24*k,23*k);return x};
+// the live table: rows change places as the numbers move
+function table(e,t,len,o){const k=5,rowH=112,X=60,Y0=250,w=1150,at=Math.max(.3,Math.min(t,len)),fin=o.fin,L=ORDER.map(id=>{const s=D.live[id][e],a=smooth(s,at,'cpu'),m=med(id,e,'cpu_cores');return{id,v:lerp(a,m,out3((t-fin)/.6)),s}});
+ for(const r of L){let p=0;for(const q of L)if(q!==r)p+=1/(1+Math.exp(-(r.v-q.v)*60+(ORDER.indexOf(q.id)>ORDER.indexOf(r.id)?.01:-.01)));r.p=p}
+ const q=out3((t-.15)/.5);g.save();g.translate(-(1-q)*(w+80),0);box(X-20,Y0-86,w+40,8*rowH+100,.5);text(t<fin+.3?'CPU cores in use now':'Race result: CPU cores',X,Y0-66,5,{c:YEL});text('TPS',X+w,Y0-66,5,{a:'r',c:YEL});
+ for(const r of L){const y=Y0+r.p*rowH;if(r.p<.5)box(X-20,y-6,w+40,rowH-8,.35);icon(r.id,X,y+8,5);text(NAME[r.id],X+100,y+2,5,{c:r.p<.5?GOLD:WHITE});const col=LOOK[r.id][1];bar(col,X+100,y+56,4,r.v/3);
+  // the last seconds, four samples a second
+  const gx=X+100+width(NAME[r.id]+' ',5)+20,n=34;
+  text(num(r.v,2),X+100+182*4,y+2,5,{a:'r',c:r.p<.5?GOLD:WHITE});
+  for(let i=0;i<n;i++){const tt=at-(n-1-i)*.12;if(tt<0)continue;const h=Math.max(3,Math.round(smooth(r.s,tt,'cpu')/3*16)*3);g.fillStyle=`rgba(128,255,32,${.25+.6*i/n})`;g.fillRect(X+w-150-n*5-20+i*5,Math.round(y+76-h),4,h)}
+  const tps=Math.min(20,med(r.id,e,'tps_beat'));text(num(tps,tps<19.95?1:0),X+w,y+24,5,{a:'r',c:tps<19.5?'#ff5555':GREEN})}
+ g.restore()}
+async function setup(d){D=d;NAME={};for(const id of ORDER)NAME[id]=D.servers[id].title;
+ FONT=await img('tex/font/ascii.png');{const[o,x]=cv(128,128);x.drawImage(FONT,0,0);const p=x.getImageData(0,0,128,128).data;for(let i=0;i<256;i++){let m=-1;for(let a=0;a<8;a++)for(let b=0;b<8;b++)if(p[(((i>>4)*8+b)*128+(i&15)*8+a)*4+3])m=Math.max(m,a);GW[i]=m+2}GW[32]=4}
+ const u='tex/gui/sprites/';for(const c of['blue','green','pink','purple','red','white','yellow']){T[c+'b']=await img(u+`boss_bar/${c}_background.png`);T[c+'p']=await img(u+`boss_bar/${c}_progress.png`)}
+ T.xpb=await img(u+'hud/experience_bar_background.png');T.xpp=await img(u+'hud/experience_bar_progress.png');T.toast=await img(u+'toast/advancement.png');T.hotbar=await img(u+'hud/hotbar.png');T.sel=await img(u+'hud/hotbar_selection.png');T.dirt=await img('tex/block/dirt.png');T.wbb=0;
+ for(const id of ORDER){const l=LOOK[id][0],[o,x]=cv(64,64);if(l[0]!='*')x.drawImage(await img(`tex/${l}.png`),0,0,16,16,0,0,64,64);else{
+   let[a,b]=l.slice(1).split(',');const load=async(n,tint)=>{const i=await img(`tex/${n}.png`),[q,y]=cv(16,16);y.drawImage(i,0,0,16,16,0,0,16,16);if(tint){y.globalCompositeOperation='multiply';y.fillStyle=tint;y.fillRect(0,0,16,16);y.globalCompositeOperation='destination-in';y.drawImage(i,0,0,16,16,0,0,16,16)}return q};
+   const leaf=id=='folia'?'#59ae30':null,sd=await load(a,leaf),tp=await load(b,leaf||(id=='vanilla'?'#91bd59':null));
+   const face=(i,m,sh)=>{x.setTransform(...m);x.filter=`brightness(${sh})`;x.drawImage(i,0,0,16,16)};const s=28/16;
+   face(tp,[s,s/2,-s,s/2,32,3],1);face(sd,[s,s/2,0,s*1.13,4,17],.8);face(sd,[s,-s/2,0,s*1.13,32,31],.6)}T['i'+id]=o}
+ const slow=Math.max(...ORDER.map(id=>med(id,'start','playable_s'))),RUN=8.6,KS=slow/RUN,tile=(i,f)=>f(i%4*640,(i>>2)*720);
+ const stRank=[...ORDER].sort((a,b)=>med(a,'start','playable_s')-med(b,'start','playable_s')),exRank=[...ORDER].sort((a,b)=>med(b,'explore','chunks_per_s')-med(a,'explore','chunks_per_s'));
+ const grid=()=>{g.fillStyle='#000';for(const x of[640,1280,1920])g.fillRect(x-3,0,6,H);g.fillRect(0,717,W,6)};
+ const LK=D.land.K,LL=D.land.L/LK;
+ const plate=(id,x,y)=>{box(x+18,y+18,16*4+24+width(NAME[id],5)+20,84);icon(id,x+28,y+28,4);text(NAME[id],x+112,y+40,5)};
+ const cr=[...ORDER].sort((a,b)=>med(a,'crowd','cpu_cores')-med(b,'crowd','cpu_cores')),mo=[...ORDER].sort((a,b)=>med(a,'mobs','cpu_cores')-med(b,'mobs','cpu_cores'));
+ const same=ORDER.map(id=>D.servers[id].world.same*100),low=ORDER.indexOf('pumpkin');
+ TL=[
+ // the question
+ [5,async t=>{g.drawImage(await film('title',t*60),0,0,W,H);const q=back(t/.5);g.save();g.translate(W/2,470);g.scale(q,q);text('TickRace',0,-120,30,{a:'c'});g.restore();
+  g.save();g.translate(W/2+560,560);g.rotate(-.33);const s=(1+.05*Math.abs(Math.sin(t*6)))*back((t-.4)/.4);g.scale(s,s);if(t>.4)text('8 servers, 1 world!',0,-30,8,{a:'c',c:YEL});g.restore();
+  g.globalAlpha=clamp((t-.9)*3);text('Which Minecraft server is the fastest?',W/2,730,10,{a:'c'});g.globalAlpha=1;hotbar(7,H-190,(t-1.3)*4)}],
+ // start: every tile opens into the world when that server lets a player play
+ [RUN+3.2,async t=>{const now=Math.max(0,(t-.5)*KS);for(let i=0;i<8;i++){const id=ORDER[i],v=med(id,'start','playable_s'),[x,y]=[i%4*640,(i>>2)*720],on=now-v;
+   if(on>=0){const f=await film('join',on/KS*60);g.drawImage(f,x,y,640,720);const fl=1-clamp(on/KS/.35);if(fl>0){g.fillStyle=`rgba(255,255,255,${fl*.6})`;g.fillRect(x,y,640,720)}}
+   else{for(let a=0;a<5;a++)for(let b=0;b<6;b++)pic(T.dirt,x+a*128,y+b*128,128,128);box(x,y,640,720,.74);text('Starting the server'+'.'.repeat(1+Math.floor(t*4+i)%3),x+320-width('Starting the server..',4)/2,y+330,4);bar('white',x+320-91*3,y+390,3,((t*.9+i*.13)%1))}
+   plate(id,x,y);const done=on>=0,n=num(done?v:now,1)+' s';text(n,x+320,y+600,done?12:8,{a:'c',c:done?GREEN:GRAY});if(done)toast(id,'Joined the world!','Place '+(stRank.indexOf(id)+1)+' of 8',on/KS,2.2,x+637,y+(i<4?230:130),3,[x,y,640,720])}
+  grid();boss('Start','From the first second until a player can play. Sped up '+num(KS,1)+'x','yellow',now/slow)}],
+ // new land: every chunk where and when it really arrived
+ [LL+3.6,async t=>{const tt=clamp(t-.5,0,LL),real=tt*LK,cnt=ORDER.map(id=>{const a=D.land.arrivals[id];let lo=0,hi=a.length;while(lo<hi){const m=lo+hi>>1;a[m]<=real?lo=m+1:hi=m}return lo}),most=Math.max(...ORDER.map(id=>D.land.arrivals[id].length)),end=t-.5-LL-.3;
+  for(let i=0;i<8;i++){const id=ORDER[i],x=i%4*640,y=(i>>2)*720,f=await film('land-'+id,Math.min(t-.5,LL)*60);g.drawImage(f,x,y,640,720);
+   if(end>0){box(x,y,640,720,.45*clamp(end*3));const p=exRank.indexOf(id);const q=back((end-p*.08)/.4);if(q>0){text(num(med(id,'explore','chunks_per_s')),x+320,y+300-(1-q)*60,20,{a:'c',c:p?WHITE:GOLD});text('chunks a second',x+320,y+480,5,{a:'c',c:p?GRAY:YEL})}}
+   plate(id,x,y);const pl=cnt.filter((v,j)=>v>cnt[i]||v==cnt[i]&&j<i).length+1;if(tt>.4)text('#'+pl,x+612,y+(i<4&&i%4==3||i>3||i==0?36:36),7,{a:'r',c:pl==1?GOLD:pl==2?'#dddddd':pl==3?'#d08040':GRAY});
+   text(num(cnt[i]),x+320,y+604,9,{a:'c',c:GREEN});bar('xp',x+47,y+684,3,cnt[i]/most)}
+  grid();end>0?boss('New land: race result','Middle of 3 races, after a warm-up','green',1):boss('New land','24 players fly outwards. Real chunks, sped up '+num(LK,1)+'x','green',real/D.land.L)}],
+ // 100 players
+ [9,async t=>{g.drawImage(await film('crowd',t*60),0,0,W,H);boss('100 players',null,'blue',1);table('crowd',t,7,{fin:5.6});toast(cr[0],'Least CPU with 100 players',`${NAME[cr[0]]}: ${num(med(cr[0],'crowd','cpu_cores'),2)} cores`,t-6,2.7,W,220,6)}],
+ // 2,000 mobs
+ [9,async t=>{g.drawImage(await film('mobs',t*60),0,0,W,H);boss('2,000 mobs',null,'red',1);table('mobs',t,7,{fin:5.6});toast(mo[0],'Least CPU with 2,000 mobs',`${NAME[mo[0]]}: ${num(med(mo[0],'mobs','cpu_cores'),2)} cores`,t-6,2.7,W,220,6);
+  box(W-60-width('SteelMC had 1,600 mobs: it makes no zombies yet',4)-20,H-74,width('SteelMC had 1,600 mobs: it makes no zombies yet',4)+40,56,.5);text('SteelMC had 1,600 mobs: it makes no zombies yet',W-60,H-62,4,{a:'r',c:'#e0e0e0'})}],
+ // the same world?
+ [7.4,async t=>{const a=await film('world-vanilla',t*60),b=await film('world-pumpkin',t*60);const x=Math.round(W*(t<1?1-.5*out3(t):.5+.32*Math.sin((t-1)*1.15)));g.drawImage(a,0,0,W,H);g.drawImage(b,x/W*b.width,0,(1-x/W)*b.width,b.height,x,0,W-x,H);g.fillStyle='#fff';g.fillRect(x-4,0,8,H);
+  boss('Is it the same world?','Blocks that are the same as in vanilla','purple',1);box(x-60-width('Vanilla',7),300,width('Vanilla',7)+40,90);text('Vanilla',x-40,318,7,{a:'r'});box(x+20,300,width('Pumpkin',7)+40,90);text('Pumpkin',x+40,318,7);
+  const sel=Math.min(7,Math.floor(Math.max(0,t-1)/.72)),k=9,y=H-22*k-30,x0=hotbar(k,y,9,sel);const s=`${NAME[ORDER[sel]]}: ${num(same[sel],1)} %`;box(W/2-width(s,9)/2-30,y-120,width(s,9)+60,100);text(s,W/2,y-104,9,{a:'c',c:sel==low?'#ff5555':GREEN})}],
+ // the end
+ [7,async t=>{g.drawImage(await film('end',t*60),0,0,W,H);box(0,0,W,H,.25);text('TickRace',W/2,230,26,{a:'c'});text('Open, fair, and one command repeats it all',W/2,490,9,{a:'c',c:YEL});const cmd='/python3 -m tickrace run --accept-eula',n=Math.floor(clamp((t-.6)/1.6)*cmd.length);box(W/2-900,660,1800,110,.6);text(cmd.slice(1,n+1)+(t*2%1<.5?'_':''),W/2-width(cmd.slice(1),8)/2,686,8);
+  const m=D.machine,k=5;['The author contributes to Horizon, one of the servers.','Filmed in Horizon\'s game client, with recordings of these servers.','Folia and SteelMC play Minecraft 26.3: their timing, drawn with 26.4.1 land.',`${m.server_cores} CPU cores and ${m.java_heap}B of Java memory for each server. Middle of ${D.rounds} races, 27 December 2026.`,'NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.'].forEach((s,i)=>text(s,W/2,930+i*66+(i==4?60:0),i==4?4:k,{a:'c',c:i==4?GRAY:'#e0e0e0'}))}]];
+ return TL.reduce((a,x)=>a+x[0],0)}
+async function shot(n){let t=n/FPS,i=0;while(i<TL.length-1&&t>=TL[i][0])t-=TL[i++][0];g.globalAlpha=1;await TL[i][1](t);
+ const last=i==TL.length-1,q=Math.max(n<FPS/2?1-t/.4:1-t/.16,1-(TL[i][0]-t)/(last?.8:.16));if(q>0){g.fillStyle=`rgba(0,0,0,${clamp(q)})`;g.fillRect(0,0,W,H)}return c.toDataURL('image/jpeg',.92)}
+</script>

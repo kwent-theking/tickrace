@@ -1,0 +1,3 @@
+# shoot.sh CAP OUT FPS WxH CAM START OPTS...
+cd /home/user/w/s; c=$1 o=$2 f=$3 z=$4 m=$5 t=$6; shift 6
+xvfb-run -a -s "-screen 0 1280x1440x24" python3 film_all.py ../bin/a3 ../cap/$c ../o/$o $t - $f $z cam-$m.json "$@" > ../o/$o.log 2>&1 || { echo FAIL $o; tail -n 3 ../o/$o.log | cut -c1-400; }

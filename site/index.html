@@ -4,45 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>TickRace</title>
-<meta name="claude:search" content="TickRace, a benchmark of Minecraft servers. It compares how fast each server software starts, makes new land, and copes with many players and mobs, with CPU and RAM use. Looks like a pixel race track under a blue sky, with bars made of blocks.">
+<meta name="claude:search" content="TickRace, a benchmark of Minecraft servers. It compares how fast each server software starts, makes new land, and copes with many players and mobs, with CPU and RAM use. Looks like the menus of the game: a picture of its world on top, dark panels on dirt, bars like the experience bar.">
 <meta name="description" content="The same race for every Minecraft server: start-up, new land, crowds and mobs, measured on one machine.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--sky:light-dark(#93cdff,#101f45);--ink:light-dark(#10202e,#eef4ff);--soft:light-dark(#35516a,#a9bbdd);--bg:light-dark(#fff,#131712);--text:light-dark(#1a2116,#eaf0e4);--mute:light-dark(#566050,#a3ae9b);--line:light-dark(#dfe5da,#2c332a);--bar:light-dark(#4d9a35,#5fae45);--bar2:light-dark(#3f8429,#4f9a37);--lane:light-dark(#ffffff66,#ffffff14);--dirt:light-dark(#86603f,#4a3422);--dirt2:light-dark(#775335,#3e2b1b);--grass:light-dark(#5daa3f,#3f7d2b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--ink:#fff;--soft:#e4e4e4;--text:#fff;--mute:#b8b8b8;--line:#ffffff2e;--bar:#7ee03a;--bar2:#4f9a1e;--gold:#ffdf4d;--px:4px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Pixelify Sans",Rubik,sans-serif;font-weight:700;line-height:1.05;font-variant-ligatures:none;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,60px)}h2{font-size:clamp(28px,4vw,40px)}
+body{margin:0;background:#241a12 var(--dirt,none);background-size:64px;image-rendering:pixelated;color:var(--text);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,nav b,button,.lane b,.row b{font-family:"Pixelify Sans",Rubik,sans-serif;font-variant-ligatures:none;text-shadow:.09em .09em 0 #000000b0}
+h1,h2{font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6.4vw,68px)}h2{font-size:clamp(28px,4vw,40px);color:var(--gold)}
 p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
-.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto;display:grid;gap:22px}
-#top{background:var(--sky);color:var(--ink);padding-bottom:0}#top p{color:var(--soft)}#top .in{gap:16px}
-nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:baseline}nav b{font:700 24px "Pixelify Sans",sans-serif;margin-right:auto}nav a{padding:10px 0}
-.track{display:grid;gap:6px;margin-top:10px}
-.lane{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:12px;background:var(--lane);padding:0 12px;height:44px}
-.lane b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.run{position:relative;height:28px;margin-right:78px}.run i{position:absolute;inset:0 auto 0 0;width:var(--w);transform-origin:left}
-.run span{position:absolute;left:calc(var(--w) + 8px);top:2px;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
-.blocks{background:repeating-linear-gradient(90deg,var(--bar) 0 14px,var(--bar2) 14px 28px)}
-.ground{height:46px;margin:22px calc(-1*max(5vw,16px)) 0;background:linear-gradient(var(--grass) 0 14px,transparent 14px),repeating-linear-gradient(90deg,var(--dirt) 0 16px,var(--dirt2) 16px 32px)}
-button{font:500 16px Rubik,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--sky);cursor:pointer;justify-self:start}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
-.event{border-top:1px solid var(--line)}.event:first-of-type{border:0}
+.band{padding:clamp(18px,2.6vw,32px) max(5vw,16px)}.in{max-width:1120px;margin:auto;display:grid;gap:18px}
+#top{background:linear-gradient(#0000001f,#00000073),url(world.jpg) center 40%/cover #7db4f5;padding-top:clamp(14px,2vw,24px);padding-bottom:clamp(32px,5vw,64px);margin-bottom:clamp(14px,2vw,28px);border-bottom:var(--px) solid #000}
+#top p,#top nav a{text-shadow:1px 1px 0 #000,0 0 8px #0009}#top p{color:var(--soft);font-size:18px}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:baseline}nav b{font-size:26px;margin-right:auto}nav a{padding:10px 0}
+#top h1{margin-top:clamp(20px,7vw,96px)}
+main .in,section>.in,.track{background:#000000b3;border:var(--px) solid;border-color:#5a5a5a #1d1d1d #1d1d1d #5a5a5a;padding:clamp(16px,2.6vw,32px)}
+.cols .in{border:0;background:none;padding:0;align-content:start}
+.track{display:grid;gap:4px;margin-top:10px;padding:clamp(8px,1.4vw,16px)}
+.lane{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:12px;height:42px}
+.lane b{font-weight:500;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run{position:relative;height:20px;margin-right:84px;background:#0009;border:2px solid #000}.run i{position:absolute;inset:0 auto 0 0;width:var(--w);transform-origin:left}
+.run span{position:absolute;left:calc(100% + 10px);top:-6px;white-space:nowrap;font-weight:500;font-size:17px;text-shadow:1px 1px 0 #000;font-variant-numeric:tabular-nums}
+.blocks{background:repeating-linear-gradient(90deg,transparent 0 18px,#0000008c 18px 20px),linear-gradient(#c5ff7a 0 25%,var(--bar) 25% 65%,var(--bar2) 65%)}
+.lane:first-child b,.lane:first-child span,.row:first-child b,.row:first-child .run span{color:var(--gold)}
+button,select{font:500 18px "Pixelify Sans",Rubik,sans-serif;min-height:46px;padding:0 20px;color:#fff;background:#6f6f6f var(--stone,none);background-size:48px;border:3px solid;border-color:#b5b5b5 #3a3a3a #3a3a3a #b5b5b5;outline:2px solid #000;cursor:pointer;justify-self:start}
+button:hover,select:hover{background-color:#7986c4;background-blend-mode:multiply}option{background:#333}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .find{font-size:18px}.mute{color:var(--mute);font-size:15px}
-.rows{display:grid;gap:4px}.row{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:5px 0}
-.row .run{height:24px;margin-right:84px}.row .run span{top:0}.row b{font-weight:500}.row small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;text-align:right;min-width:220px}
+.rows{display:grid;gap:4px}.row{display:grid;grid-template-columns:128px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:6px 0}
+.row .run{margin-right:112px}.row b{font-weight:500;font-size:18px}.row small{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;text-align:right;min-width:220px}
 .row .no{color:var(--mute);grid-column:2/-1;font-size:15px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
 .wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:500;color:var(--mute)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-pre{overflow-x:auto;background:light-dark(#f0f4ec,#1d231b);padding:16px;margin:0;font-size:14px;line-height:1.6}
-code{overflow-wrap:anywhere}select{font:16px Rubik,sans-serif;min-height:44px;padding:0 10px;color:inherit;background:var(--bg);border:1px solid var(--mute)}
+pre{overflow-x:auto;background:#000;border:2px solid #a0a0a0;padding:16px;margin:0;font-size:14px;line-height:1.6}
+code{overflow-wrap:anywhere}
 .small{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}.small svg{width:100%;height:70px;display:block;overflow:visible}
-footer{background:var(--dirt);color:#fff}footer p{max-width:80ch}
+footer p{max-width:80ch;color:var(--mute);text-shadow:1px 1px 0 #000}
 .go i{animation:go var(--t) linear both}.go span{animation:show .15s var(--t) both}
 @keyframes go{from{transform:scaleX(0)}}@keyframes show{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.go i,.go span{animation:none}}
-@media(max-width:640px){.lane,.row{grid-template-columns:92px minmax(0,1fr)}.lane{padding:0 8px;gap:8px}.lane b,.row b{font-size:15px;line-height:1.2}.row small{grid-column:2;text-align:left;min-width:0}.run{margin-right:64px}.row .run{margin-right:92px}table{font-size:13px}th,td{padding-right:8px}}
+@media(max-width:640px){.lane,.row{grid-template-columns:86px minmax(0,1fr)}.lane{gap:8px}.lane b,.row b{font-size:15px;line-height:1.2}.row small{grid-column:2;text-align:left;min-width:0}.run{margin-right:58px}.run span{font-size:16px;left:calc(100% + 6px)}.row .run{margin-right:86px}table{font-size:13px}th,td{padding-right:8px}}
 </style>
 </head>
 <body>
@@ -52,7 +56,7 @@ footer{background:var(--dirt);color:#fff}footer p{max-width:80ch}
 <p id="lead">Loading the last race.</p>
 <div class="track" id="start" role="img" aria-label="How long each server takes until you can play"></div>
 <button id="again" type="button">Replay the start</button>
-</div><div class="ground"></div></header>
+</div></header>
 <main id="main"></main>
 <section class="band event" id="world"><div class="in"><h2>Fast, or unfinished?</h2>
 <p>A server that leaves parts of the game out has less to do. So the race also looks at what the players got: is it the world that vanilla makes from the same seed, and do the mobs really move?</p>
@@ -71,6 +75,11 @@ python3 -m tickrace run --accept-eula</code></pre></div>
 <section class="band event"><div class="in"><h2>The servers</h2><div class="wide" id="builds"></div><p class="mute" id="machine"></p></div></section>
 <footer class="band"><div class="in"><p>TickRace is open source under the MIT licence. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.</p></div></footer>
 <script>
+// Own block textures, painted here: a 16 x 16 square of a few near shades.
+for(const [name,shades,dim] of [["dirt",["#866043","#79553a","#6a4a32","#593d29","#96704f","#7f7f7f"],.68],["stone",["#8a8a8a","#7f7f7f","#747474","#8f8f8f"],.15]]){
+ const c=document.createElement("canvas"),g=c.getContext("2d");c.width=c.height=16;let r=7;
+ for(let i=0;i<256;i++){r=r*48271%2147483647;const k=r%23;g.fillStyle=shades[k==22?shades.length-1:k%(shades.length-1)];g.fillRect(i%16,i>>4,1,1)}
+ g.fillStyle=`rgba(0,0,0,${dim})`;g.fillRect(0,0,16,16);document.documentElement.style.setProperty("--"+name,`url(${c.toDataURL()})`)}
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const n=(v,d=0)=>Number(v).toLocaleString("en",{minimumFractionDigits:d,maximumFractionDigits:d});
