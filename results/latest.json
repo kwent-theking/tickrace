@@ -1,0 +1,6519 @@
+{
+ "format": 1,
+ "date": "2026-12-27T18:32:51+00:00",
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "server_cores": 3,
+  "bot_cores": 1,
+  "ram_gb": 15.7,
+  "system": "Linux 6.18.44",
+  "java": "25.0.5.1",
+  "java_heap": "4G",
+  "where": ""
+ },
+ "rounds": 3,
+ "seed": "-4172144997902289642",
+ "events": {
+  "start": {
+   "title": "Start",
+   "bots": 1,
+   "move": "stand",
+   "warmup": 0,
+   "seconds": 10
+  },
+  "explore": {
+   "title": "New land",
+   "bots": 24,
+   "move": "explore",
+   "warmup": 15,
+   "seconds": 30
+  },
+  "crowd": {
+   "title": "Crowd",
+   "bots": 100,
+   "move": "walk",
+   "warmup": 20,
+   "seconds": 30
+  },
+  "mobs": {
+   "title": "Mobs",
+   "bots": 1,
+   "move": "stand",
+   "warmup": 15,
+   "seconds": 30,
+   "mobs": 2000
+  }
+ },
+ "servers": {
+  "horizon": {
+   "title": "Horizon",
+   "language": "Rust",
+   "home": "https://playhorizon.dev",
+   "note": "The newest nightly. The author of this benchmark contributes to Horizon.",
+   "build": "nightly-2026-12-25-0342a42",
+   "channel": null,
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.858,
+      "playable_s": 4.645,
+      "cpu_cores": 0.296,
+      "ram_mb": 383,
+      "ram_peak_mb": 383,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 2.784,
+      "join_median_s": 1.2654,
+      "tps_age": 20.027,
+      "tps_beat": 20.027,
+      "longest_gap_s": 1.001,
+      "new_chunks": 68,
+      "chunks_seen": 473,
+      "entities": 267,
+      "moved": 185,
+      "mbit_s": 0.53,
+      "reasons": [],
+      "chunks_per_s": 6.8,
+      "cpu_ms_per_chunk": 43.53
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.834,
+      "playable_s": 6.964,
+      "cpu_cores": 0.31,
+      "ram_mb": 383,
+      "ram_peak_mb": 384,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 5.127,
+      "join_median_s": 3.5657,
+      "tps_age": 19.996,
+      "tps_beat": 19.996,
+      "longest_gap_s": 1.002,
+      "new_chunks": 68,
+      "chunks_seen": 473,
+      "entities": 276,
+      "moved": 194,
+      "mbit_s": 0.54,
+      "reasons": [],
+      "chunks_per_s": 6.8,
+      "cpu_ms_per_chunk": 45.59
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.787,
+      "playable_s": 4.216,
+      "cpu_cores": 0.283,
+      "ram_mb": 383,
+      "ram_peak_mb": 384,
+      "bots_busy": 0.001,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 2.426,
+      "join_median_s": 0.8609,
+      "tps_age": 20.003,
+      "tps_beat": 20.003,
+      "longest_gap_s": 1.002,
+      "new_chunks": 55,
+      "chunks_seen": 473,
+      "entities": 270,
+      "moved": 188,
+      "mbit_s": 0.46,
+      "reasons": [],
+      "chunks_per_s": 5.5,
+      "cpu_ms_per_chunk": 51.45
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.815,
+      "playable_s": 6.884,
+      "cpu_cores": 2.158,
+      "ram_mb": 810,
+      "ram_peak_mb": 861,
+      "bots_busy": 0.064,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 5.067,
+      "join_median_s": 0.0774,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.015,
+      "new_chunks": 6820,
+      "chunks_seen": 9077,
+      "entities": 672,
+      "moved": 279,
+      "mbit_s": 35.54,
+      "reasons": [],
+      "chunks_per_s": 227.33,
+      "cpu_ms_per_chunk": 9.49
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.839,
+      "playable_s": 6.879,
+      "cpu_cores": 2.19,
+      "ram_mb": 807,
+      "ram_peak_mb": 875,
+      "bots_busy": 0.063,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 5.037,
+      "join_median_s": 0.0812,
+      "tps_age": 19.997,
+      "tps_beat": 19.997,
+      "longest_gap_s": 1.015,
+      "new_chunks": 7328,
+      "chunks_seen": 9493,
+      "entities": 730,
+      "moved": 335,
+      "mbit_s": 37.4,
+      "reasons": [],
+      "chunks_per_s": 244.27,
+      "cpu_ms_per_chunk": 8.97
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.846,
+      "playable_s": 6.873,
+      "cpu_cores": 2.196,
+      "ram_mb": 815,
+      "ram_peak_mb": 877,
+      "bots_busy": 0.063,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 5.023,
+      "join_median_s": 0.0865,
+      "tps_age": 19.999,
+      "tps_beat": 19.999,
+      "longest_gap_s": 1.023,
+      "new_chunks": 7435,
+      "chunks_seen": 9622,
+      "entities": 807,
+      "moved": 388,
+      "mbit_s": 37.48,
+      "reasons": [],
+      "chunks_per_s": 247.83,
+      "cpu_ms_per_chunk": 8.86
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.885,
+      "playable_s": 22.139,
+      "cpu_cores": 0.417,
+      "ram_mb": 611,
+      "ram_peak_mb": 619,
+      "bots_busy": 0.15,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.251,
+      "join_median_s": 0.0613,
+      "tps_age": 19.997,
+      "tps_beat": 19.997,
+      "longest_gap_s": 1.014,
+      "new_chunks": 22,
+      "chunks_seen": 1064,
+      "entities": 701,
+      "moved": 416,
+      "mbit_s": 81.06,
+      "reasons": [],
+      "chunks_per_s": 0.73,
+      "cpu_ms_per_chunk": 568.64
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.879,
+      "playable_s": 22.136,
+      "cpu_cores": 0.414,
+      "ram_mb": 605,
+      "ram_peak_mb": 614,
+      "bots_busy": 0.15,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.253,
+      "join_median_s": 0.0583,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.014,
+      "new_chunks": 37,
+      "chunks_seen": 1040,
+      "entities": 680,
+      "moved": 390,
+      "mbit_s": 81.76,
+      "reasons": [],
+      "chunks_per_s": 1.23,
+      "cpu_ms_per_chunk": 335.41
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.838,
+      "playable_s": 22.141,
+      "cpu_cores": 0.388,
+      "ram_mb": 607,
+      "ram_peak_mb": 615,
+      "bots_busy": 0.137,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.3,
+      "join_median_s": 0.0634,
+      "tps_age": 19.999,
+      "tps_beat": 19.999,
+      "longest_gap_s": 1.011,
+      "new_chunks": 29,
+      "chunks_seen": 1049,
+      "entities": 668,
+      "moved": 395,
+      "mbit_s": 79.72,
+      "reasons": [],
+      "chunks_per_s": 0.97,
+      "cpu_ms_per_chunk": 401.03
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.843,
+      "playable_s": 5.027,
+      "cpu_cores": 0.476,
+      "ram_mb": 419,
+      "ram_peak_mb": 419,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.18,
+      "join_median_s": 1.6217,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.004,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2272,
+      "moved": 2167,
+      "mbit_s": 6.38,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.811,
+      "playable_s": 5.038,
+      "cpu_cores": 0.417,
+      "ram_mb": 418,
+      "ram_peak_mb": 418,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.225,
+      "join_median_s": 1.6699,
+      "tps_age": 19.999,
+      "tps_beat": 19.999,
+      "longest_gap_s": 1.003,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2301,
+      "moved": 2174,
+      "mbit_s": 6.4,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 1.863,
+      "playable_s": 5.65,
+      "cpu_cores": 0.465,
+      "ram_mb": 420,
+      "ram_peak_mb": 420,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.784,
+      "join_median_s": 2.2265,
+      "tps_age": 19.999,
+      "tps_beat": 19.999,
+      "longest_gap_s": 1.004,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2267,
+      "moved": 2153,
+      "mbit_s": 6.4,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.4.1",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 1.834,
+      "min": 1.787,
+      "max": 1.858
+     },
+     "playable_s": {
+      "median": 4.645,
+      "min": 4.216,
+      "max": 6.964
+     },
+     "cpu_cores": {
+      "median": 0.296,
+      "min": 0.283,
+      "max": 0.31
+     },
+     "ram_mb": {
+      "median": 383,
+      "min": 383,
+      "max": 383
+     },
+     "ram_peak_mb": {
+      "median": 384,
+      "min": 383,
+      "max": 384
+     },
+     "bots_busy": {
+      "median": 0.002,
+      "min": 0.001,
+      "max": 0.002
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 2.784,
+      "min": 2.426,
+      "max": 5.127
+     },
+     "join_median_s": {
+      "median": 1.2654,
+      "min": 0.8609,
+      "max": 3.5657
+     },
+     "tps_age": {
+      "median": 20.003,
+      "min": 19.996,
+      "max": 20.027
+     },
+     "tps_beat": {
+      "median": 20.003,
+      "min": 19.996,
+      "max": 20.027
+     },
+     "longest_gap_s": {
+      "median": 1.002,
+      "min": 1.001,
+      "max": 1.002
+     },
+     "new_chunks": {
+      "median": 68,
+      "min": 55,
+      "max": 68
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 270,
+      "min": 267,
+      "max": 276
+     },
+     "moved": {
+      "median": 188,
+      "min": 185,
+      "max": 194
+     },
+     "mbit_s": {
+      "median": 0.53,
+      "min": 0.46,
+      "max": 0.54
+     },
+     "chunks_per_s": {
+      "median": 6.8,
+      "min": 5.5,
+      "max": 6.8
+     },
+     "cpu_ms_per_chunk": {
+      "median": 45.59,
+      "min": 43.53,
+      "max": 51.45
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 1.839,
+      "min": 1.815,
+      "max": 1.846
+     },
+     "playable_s": {
+      "median": 6.879,
+      "min": 6.873,
+      "max": 6.884
+     },
+     "cpu_cores": {
+      "median": 2.19,
+      "min": 2.158,
+      "max": 2.196
+     },
+     "ram_mb": {
+      "median": 810,
+      "min": 807,
+      "max": 815
+     },
+     "ram_peak_mb": {
+      "median": 875,
+      "min": 861,
+      "max": 877
+     },
+     "bots_busy": {
+      "median": 0.063,
+      "min": 0.063,
+      "max": 0.064
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 5.037,
+      "min": 5.023,
+      "max": 5.067
+     },
+     "join_median_s": {
+      "median": 0.0812,
+      "min": 0.0774,
+      "max": 0.0865
+     },
+     "tps_age": {
+      "median": 19.999,
+      "min": 19.997,
+      "max": 20.002
+     },
+     "tps_beat": {
+      "median": 19.999,
+      "min": 19.997,
+      "max": 20.002
+     },
+     "longest_gap_s": {
+      "median": 1.015,
+      "min": 1.015,
+      "max": 1.023
+     },
+     "new_chunks": {
+      "median": 7328,
+      "min": 6820,
+      "max": 7435
+     },
+     "chunks_seen": {
+      "median": 9493,
+      "min": 9077,
+      "max": 9622
+     },
+     "entities": {
+      "median": 730,
+      "min": 672,
+      "max": 807
+     },
+     "moved": {
+      "median": 335,
+      "min": 279,
+      "max": 388
+     },
+     "mbit_s": {
+      "median": 37.4,
+      "min": 35.54,
+      "max": 37.48
+     },
+     "chunks_per_s": {
+      "median": 244.27,
+      "min": 227.33,
+      "max": 247.83
+     },
+     "cpu_ms_per_chunk": {
+      "median": 8.97,
+      "min": 8.86,
+      "max": 9.49
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 1.879,
+      "min": 1.838,
+      "max": 1.885
+     },
+     "playable_s": {
+      "median": 22.139,
+      "min": 22.136,
+      "max": 22.141
+     },
+     "cpu_cores": {
+      "median": 0.414,
+      "min": 0.388,
+      "max": 0.417
+     },
+     "ram_mb": {
+      "median": 607,
+      "min": 605,
+      "max": 611
+     },
+     "ram_peak_mb": {
+      "median": 615,
+      "min": 614,
+      "max": 619
+     },
+     "bots_busy": {
+      "median": 0.15,
+      "min": 0.137,
+      "max": 0.15
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 20.253,
+      "min": 20.251,
+      "max": 20.3
+     },
+     "join_median_s": {
+      "median": 0.0613,
+      "min": 0.0583,
+      "max": 0.0634
+     },
+     "tps_age": {
+      "median": 19.999,
+      "min": 19.997,
+      "max": 20.002
+     },
+     "tps_beat": {
+      "median": 19.999,
+      "min": 19.997,
+      "max": 20.002
+     },
+     "longest_gap_s": {
+      "median": 1.014,
+      "min": 1.011,
+      "max": 1.014
+     },
+     "new_chunks": {
+      "median": 29,
+      "min": 22,
+      "max": 37
+     },
+     "chunks_seen": {
+      "median": 1049,
+      "min": 1040,
+      "max": 1064
+     },
+     "entities": {
+      "median": 680,
+      "min": 668,
+      "max": 701
+     },
+     "moved": {
+      "median": 395,
+      "min": 390,
+      "max": 416
+     },
+     "mbit_s": {
+      "median": 81.06,
+      "min": 79.72,
+      "max": 81.76
+     },
+     "chunks_per_s": {
+      "median": 0.97,
+      "min": 0.73,
+      "max": 1.23
+     },
+     "cpu_ms_per_chunk": {
+      "median": 401.03,
+      "min": 335.41,
+      "max": 568.64
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 1.843,
+      "min": 1.811,
+      "max": 1.863
+     },
+     "playable_s": {
+      "median": 5.038,
+      "min": 5.027,
+      "max": 5.65
+     },
+     "cpu_cores": {
+      "median": 0.465,
+      "min": 0.417,
+      "max": 0.476
+     },
+     "ram_mb": {
+      "median": 419,
+      "min": 418,
+      "max": 420
+     },
+     "ram_peak_mb": {
+      "median": 419,
+      "min": 418,
+      "max": 420
+     },
+     "bots_busy": {
+      "median": 0.005,
+      "min": 0.005,
+      "max": 0.006
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 3.225,
+      "min": 3.18,
+      "max": 3.784
+     },
+     "join_median_s": {
+      "median": 1.6699,
+      "min": 1.6217,
+      "max": 2.2265
+     },
+     "tps_age": {
+      "median": 19.999,
+      "min": 19.999,
+      "max": 20.002
+     },
+     "tps_beat": {
+      "median": 19.999,
+      "min": 19.999,
+      "max": 20.002
+     },
+     "longest_gap_s": {
+      "median": 1.004,
+      "min": 1.003,
+      "max": 1.004
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 2272,
+      "min": 2267,
+      "max": 2301
+     },
+     "moved": {
+      "median": 2167,
+      "min": 2153,
+      "max": 2174
+     },
+     "mbit_s": {
+      "median": 6.4,
+      "min": 6.38,
+      "max": 6.4
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 473,
+    "same": 0.995318
+   }
+  },
+  "paper": {
+   "title": "Paper",
+   "language": "Java",
+   "home": "https://papermc.io",
+   "note": "Makes new land with few threads unless you change worker-threads: on 3 cores it uses one.",
+   "build": "26.4.1 #93",
+   "channel": "beta",
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.459,
+      "playable_s": 19.457,
+      "cpu_cores": 1.233,
+      "ram_mb": 1142,
+      "ram_peak_mb": 1145,
+      "bots_busy": 0.003,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.994,
+      "join_median_s": 2.3875,
+      "tps_age": 20.012,
+      "tps_beat": 20.012,
+      "longest_gap_s": 1.007,
+      "new_chunks": 218,
+      "chunks_seen": 473,
+      "entities": 150,
+      "moved": 150,
+      "mbit_s": 1.21,
+      "reasons": [],
+      "chunks_per_s": 21.8,
+      "cpu_ms_per_chunk": 56.56
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.14,
+      "playable_s": 19.185,
+      "cpu_cores": 1.278,
+      "ram_mb": 1142,
+      "ram_peak_mb": 1144,
+      "bots_busy": 0.004,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.042,
+      "join_median_s": 2.6332,
+      "tps_age": 20.029,
+      "tps_beat": 20.029,
+      "longest_gap_s": 1.001,
+      "new_chunks": 213,
+      "chunks_seen": 473,
+      "entities": 159,
+      "moved": 155,
+      "mbit_s": 1.18,
+      "reasons": [],
+      "chunks_per_s": 21.3,
+      "cpu_ms_per_chunk": 60.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.0,
+      "playable_s": 18.915,
+      "cpu_cores": 1.294,
+      "ram_mb": 1123,
+      "ram_peak_mb": 1124,
+      "bots_busy": 0.003,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.912,
+      "join_median_s": 2.5134,
+      "tps_age": 20.014,
+      "tps_beat": 20.014,
+      "longest_gap_s": 1.011,
+      "new_chunks": 217,
+      "chunks_seen": 473,
+      "entities": 151,
+      "moved": 145,
+      "mbit_s": 1.19,
+      "reasons": [],
+      "chunks_per_s": 21.7,
+      "cpu_ms_per_chunk": 59.63
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.38,
+      "playable_s": 21.482,
+      "cpu_cores": 1.76,
+      "ram_mb": 1681,
+      "ram_peak_mb": 1892,
+      "bots_busy": 0.028,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 11.099,
+      "join_median_s": 0.5965,
+      "tps_age": 20.015,
+      "tps_beat": 20.015,
+      "longest_gap_s": 1.02,
+      "new_chunks": 1403,
+      "chunks_seen": 2575,
+      "entities": 383,
+      "moved": 149,
+      "mbit_s": 4.05,
+      "reasons": [],
+      "chunks_per_s": 46.77,
+      "cpu_ms_per_chunk": 37.63
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 9.918,
+      "playable_s": 20.938,
+      "cpu_cores": 1.784,
+      "ram_mb": 1675,
+      "ram_peak_mb": 1934,
+      "bots_busy": 0.028,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 11.017,
+      "join_median_s": 0.4487,
+      "tps_age": 20.006,
+      "tps_beat": 20.006,
+      "longest_gap_s": 1.032,
+      "new_chunks": 1411,
+      "chunks_seen": 2538,
+      "entities": 373,
+      "moved": 150,
+      "mbit_s": 4.0,
+      "reasons": [],
+      "chunks_per_s": 47.03,
+      "cpu_ms_per_chunk": 37.92
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 9.822,
+      "playable_s": 21.157,
+      "cpu_cores": 1.736,
+      "ram_mb": 1683,
+      "ram_peak_mb": 1891,
+      "bots_busy": 0.027,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 11.332,
+      "join_median_s": 0.5734,
+      "tps_age": 20.012,
+      "tps_beat": 20.012,
+      "longest_gap_s": 1.031,
+      "new_chunks": 1408,
+      "chunks_seen": 2543,
+      "entities": 382,
+      "moved": 161,
+      "mbit_s": 4.01,
+      "reasons": [],
+      "chunks_per_s": 46.93,
+      "cpu_ms_per_chunk": 36.99
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.271,
+      "playable_s": 37.018,
+      "cpu_cores": 1.888,
+      "ram_mb": 1575,
+      "ram_peak_mb": 1575,
+      "bots_busy": 0.441,
+      "seconds": 30.003,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 26.744,
+      "join_median_s": 0.3891,
+      "tps_age": 20.176,
+      "tps_beat": 20.176,
+      "longest_gap_s": 1.029,
+      "new_chunks": 58,
+      "chunks_seen": 1051,
+      "entities": 401,
+      "moved": 281,
+      "mbit_s": 119.04,
+      "reasons": [],
+      "chunks_per_s": 1.93,
+      "cpu_ms_per_chunk": 976.38
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.089,
+      "playable_s": 37.961,
+      "cpu_cores": 1.78,
+      "ram_mb": 1703,
+      "ram_peak_mb": 1706,
+      "bots_busy": 0.411,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 27.869,
+      "join_median_s": 0.3769,
+      "tps_age": 19.999,
+      "tps_beat": 19.999,
+      "longest_gap_s": 1.029,
+      "new_chunks": 46,
+      "chunks_seen": 1055,
+      "entities": 388,
+      "moved": 278,
+      "mbit_s": 119.1,
+      "reasons": [],
+      "chunks_per_s": 1.53,
+      "cpu_ms_per_chunk": 1160.65
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 9.973,
+      "playable_s": 36.588,
+      "cpu_cores": 1.631,
+      "ram_mb": 1736,
+      "ram_peak_mb": 1736,
+      "bots_busy": 0.439,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 26.61,
+      "join_median_s": 0.4161,
+      "tps_age": 20.003,
+      "tps_beat": 20.003,
+      "longest_gap_s": 1.02,
+      "new_chunks": 19,
+      "chunks_seen": 1034,
+      "entities": 406,
+      "moved": 285,
+      "mbit_s": 119.03,
+      "reasons": [],
+      "chunks_per_s": 0.63,
+      "cpu_ms_per_chunk": 2575.79
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.464,
+      "playable_s": 19.588,
+      "cpu_cores": 0.902,
+      "ram_mb": 1140,
+      "ram_peak_mb": 1156,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.12,
+      "join_median_s": 2.6054,
+      "tps_age": 19.997,
+      "tps_beat": 19.997,
+      "longest_gap_s": 1.014,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2147,
+      "moved": 2126,
+      "mbit_s": 7.01,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.093,
+      "playable_s": 18.978,
+      "cpu_cores": 0.887,
+      "ram_mb": 1137,
+      "ram_peak_mb": 1152,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.882,
+      "join_median_s": 2.3243,
+      "tps_age": 19.993,
+      "tps_beat": 19.993,
+      "longest_gap_s": 1.032,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2142,
+      "moved": 2124,
+      "mbit_s": 7.03,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.444,
+      "playable_s": 19.534,
+      "cpu_cores": 0.942,
+      "ram_mb": 1251,
+      "ram_peak_mb": 1255,
+      "bots_busy": 0.007,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.087,
+      "join_median_s": 2.566,
+      "tps_age": 19.995,
+      "tps_beat": 19.995,
+      "longest_gap_s": 1.013,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2151,
+      "moved": 2131,
+      "mbit_s": 6.97,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.4.1",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 10.14,
+      "min": 10.0,
+      "max": 10.459
+     },
+     "playable_s": {
+      "median": 19.185,
+      "min": 18.915,
+      "max": 19.457
+     },
+     "cpu_cores": {
+      "median": 1.278,
+      "min": 1.233,
+      "max": 1.294
+     },
+     "ram_mb": {
+      "median": 1142,
+      "min": 1123,
+      "max": 1142
+     },
+     "ram_peak_mb": {
+      "median": 1144,
+      "min": 1124,
+      "max": 1145
+     },
+     "bots_busy": {
+      "median": 0.003,
+      "min": 0.003,
+      "max": 0.004
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 8.994,
+      "min": 8.912,
+      "max": 9.042
+     },
+     "join_median_s": {
+      "median": 2.5134,
+      "min": 2.3875,
+      "max": 2.6332
+     },
+     "tps_age": {
+      "median": 20.014,
+      "min": 20.012,
+      "max": 20.029
+     },
+     "tps_beat": {
+      "median": 20.014,
+      "min": 20.012,
+      "max": 20.029
+     },
+     "longest_gap_s": {
+      "median": 1.007,
+      "min": 1.001,
+      "max": 1.011
+     },
+     "new_chunks": {
+      "median": 217,
+      "min": 213,
+      "max": 218
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 151,
+      "min": 150,
+      "max": 159
+     },
+     "moved": {
+      "median": 150,
+      "min": 145,
+      "max": 155
+     },
+     "mbit_s": {
+      "median": 1.19,
+      "min": 1.18,
+      "max": 1.21
+     },
+     "chunks_per_s": {
+      "median": 21.7,
+      "min": 21.3,
+      "max": 21.8
+     },
+     "cpu_ms_per_chunk": {
+      "median": 59.63,
+      "min": 56.56,
+      "max": 60.0
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 9.918,
+      "min": 9.822,
+      "max": 10.38
+     },
+     "playable_s": {
+      "median": 21.157,
+      "min": 20.938,
+      "max": 21.482
+     },
+     "cpu_cores": {
+      "median": 1.76,
+      "min": 1.736,
+      "max": 1.784
+     },
+     "ram_mb": {
+      "median": 1681,
+      "min": 1675,
+      "max": 1683
+     },
+     "ram_peak_mb": {
+      "median": 1892,
+      "min": 1891,
+      "max": 1934
+     },
+     "bots_busy": {
+      "median": 0.028,
+      "min": 0.027,
+      "max": 0.028
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 11.099,
+      "min": 11.017,
+      "max": 11.332
+     },
+     "join_median_s": {
+      "median": 0.5734,
+      "min": 0.4487,
+      "max": 0.5965
+     },
+     "tps_age": {
+      "median": 20.012,
+      "min": 20.006,
+      "max": 20.015
+     },
+     "tps_beat": {
+      "median": 20.012,
+      "min": 20.006,
+      "max": 20.015
+     },
+     "longest_gap_s": {
+      "median": 1.031,
+      "min": 1.02,
+      "max": 1.032
+     },
+     "new_chunks": {
+      "median": 1408,
+      "min": 1403,
+      "max": 1411
+     },
+     "chunks_seen": {
+      "median": 2543,
+      "min": 2538,
+      "max": 2575
+     },
+     "entities": {
+      "median": 382,
+      "min": 373,
+      "max": 383
+     },
+     "moved": {
+      "median": 150,
+      "min": 149,
+      "max": 161
+     },
+     "mbit_s": {
+      "median": 4.01,
+      "min": 4.0,
+      "max": 4.05
+     },
+     "chunks_per_s": {
+      "median": 46.93,
+      "min": 46.77,
+      "max": 47.03
+     },
+     "cpu_ms_per_chunk": {
+      "median": 37.63,
+      "min": 36.99,
+      "max": 37.92
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 10.089,
+      "min": 9.973,
+      "max": 10.271
+     },
+     "playable_s": {
+      "median": 37.018,
+      "min": 36.588,
+      "max": 37.961
+     },
+     "cpu_cores": {
+      "median": 1.78,
+      "min": 1.631,
+      "max": 1.888
+     },
+     "ram_mb": {
+      "median": 1703,
+      "min": 1575,
+      "max": 1736
+     },
+     "ram_peak_mb": {
+      "median": 1706,
+      "min": 1575,
+      "max": 1736
+     },
+     "bots_busy": {
+      "median": 0.439,
+      "min": 0.411,
+      "max": 0.441
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.003
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 26.744,
+      "min": 26.61,
+      "max": 27.869
+     },
+     "join_median_s": {
+      "median": 0.3891,
+      "min": 0.3769,
+      "max": 0.4161
+     },
+     "tps_age": {
+      "median": 20.003,
+      "min": 19.999,
+      "max": 20.176
+     },
+     "tps_beat": {
+      "median": 20.003,
+      "min": 19.999,
+      "max": 20.176
+     },
+     "longest_gap_s": {
+      "median": 1.029,
+      "min": 1.02,
+      "max": 1.029
+     },
+     "new_chunks": {
+      "median": 46,
+      "min": 19,
+      "max": 58
+     },
+     "chunks_seen": {
+      "median": 1051,
+      "min": 1034,
+      "max": 1055
+     },
+     "entities": {
+      "median": 401,
+      "min": 388,
+      "max": 406
+     },
+     "moved": {
+      "median": 281,
+      "min": 278,
+      "max": 285
+     },
+     "mbit_s": {
+      "median": 119.04,
+      "min": 119.03,
+      "max": 119.1
+     },
+     "chunks_per_s": {
+      "median": 1.53,
+      "min": 0.63,
+      "max": 1.93
+     },
+     "cpu_ms_per_chunk": {
+      "median": 1160.65,
+      "min": 976.38,
+      "max": 2575.79
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 10.444,
+      "min": 10.093,
+      "max": 10.464
+     },
+     "playable_s": {
+      "median": 19.534,
+      "min": 18.978,
+      "max": 19.588
+     },
+     "cpu_cores": {
+      "median": 0.902,
+      "min": 0.887,
+      "max": 0.942
+     },
+     "ram_mb": {
+      "median": 1140,
+      "min": 1137,
+      "max": 1251
+     },
+     "ram_peak_mb": {
+      "median": 1156,
+      "min": 1152,
+      "max": 1255
+     },
+     "bots_busy": {
+      "median": 0.006,
+      "min": 0.005,
+      "max": 0.007
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 9.087,
+      "min": 8.882,
+      "max": 9.12
+     },
+     "join_median_s": {
+      "median": 2.566,
+      "min": 2.3243,
+      "max": 2.6054
+     },
+     "tps_age": {
+      "median": 19.995,
+      "min": 19.993,
+      "max": 19.997
+     },
+     "tps_beat": {
+      "median": 19.995,
+      "min": 19.993,
+      "max": 19.997
+     },
+     "longest_gap_s": {
+      "median": 1.014,
+      "min": 1.013,
+      "max": 1.032
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 2147,
+      "min": 2142,
+      "max": 2151
+     },
+     "moved": {
+      "median": 2126,
+      "min": 2124,
+      "max": 2131
+     },
+     "mbit_s": {
+      "median": 7.01,
+      "min": 6.97,
+      "max": 7.03
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 450,
+    "same": 0.994929
+   }
+  },
+  "purpur": {
+   "title": "Purpur",
+   "language": "Java",
+   "home": "https://purpurmc.org",
+   "note": "Made from Paper: few threads for new land, too.",
+   "build": "26.4.1 #2669",
+   "channel": null,
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.864,
+      "playable_s": 19.777,
+      "cpu_cores": 1.286,
+      "ram_mb": 1311,
+      "ram_peak_mb": 1312,
+      "bots_busy": 0.003,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.91,
+      "join_median_s": 2.5532,
+      "tps_age": 20.015,
+      "tps_beat": 20.015,
+      "longest_gap_s": 1.007,
+      "new_chunks": 213,
+      "chunks_seen": 473,
+      "entities": 155,
+      "moved": 149,
+      "mbit_s": 1.19,
+      "reasons": [],
+      "chunks_per_s": 21.3,
+      "cpu_ms_per_chunk": 60.38
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.996,
+      "playable_s": 19.957,
+      "cpu_cores": 1.389,
+      "ram_mb": 1044,
+      "ram_peak_mb": 1077,
+      "bots_busy": 0.004,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.957,
+      "join_median_s": 2.5031,
+      "tps_age": 20.103,
+      "tps_beat": 20.103,
+      "longest_gap_s": 1.007,
+      "new_chunks": 220,
+      "chunks_seen": 473,
+      "entities": 154,
+      "moved": 152,
+      "mbit_s": 1.21,
+      "reasons": [],
+      "chunks_per_s": 22.0,
+      "cpu_ms_per_chunk": 63.14
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.749,
+      "playable_s": 19.538,
+      "cpu_cores": 1.308,
+      "ram_mb": 1190,
+      "ram_peak_mb": 1192,
+      "bots_busy": 0.003,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.785,
+      "join_median_s": 2.5564,
+      "tps_age": 20.035,
+      "tps_beat": 20.035,
+      "longest_gap_s": 1.006,
+      "new_chunks": 220,
+      "chunks_seen": 473,
+      "entities": 146,
+      "moved": 141,
+      "mbit_s": 1.23,
+      "reasons": [],
+      "chunks_per_s": 22.0,
+      "cpu_ms_per_chunk": 59.45
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.776,
+      "playable_s": 22.622,
+      "cpu_cores": 1.76,
+      "ram_mb": 1687,
+      "ram_peak_mb": 1966,
+      "bots_busy": 0.026,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 11.842,
+      "join_median_s": 0.7548,
+      "tps_age": 20.005,
+      "tps_beat": 20.005,
+      "longest_gap_s": 1.031,
+      "new_chunks": 1363,
+      "chunks_seen": 2528,
+      "entities": 335,
+      "moved": 87,
+      "mbit_s": 3.76,
+      "reasons": [],
+      "chunks_per_s": 45.43,
+      "cpu_ms_per_chunk": 38.74
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.9,
+      "playable_s": 22.175,
+      "cpu_cores": 1.765,
+      "ram_mb": 1656,
+      "ram_peak_mb": 1906,
+      "bots_busy": 0.028,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 11.269,
+      "join_median_s": 0.7613,
+      "tps_age": 20.017,
+      "tps_beat": 20.017,
+      "longest_gap_s": 1.022,
+      "new_chunks": 1372,
+      "chunks_seen": 2502,
+      "entities": 400,
+      "moved": 141,
+      "mbit_s": 3.97,
+      "reasons": [],
+      "chunks_per_s": 45.73,
+      "cpu_ms_per_chunk": 38.59
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.826,
+      "playable_s": 21.813,
+      "cpu_cores": 1.789,
+      "ram_mb": 1682,
+      "ram_peak_mb": 1869,
+      "bots_busy": 0.028,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 10.985,
+      "join_median_s": 0.7142,
+      "tps_age": 20.012,
+      "tps_beat": 20.012,
+      "longest_gap_s": 1.032,
+      "new_chunks": 1374,
+      "chunks_seen": 2491,
+      "entities": 330,
+      "moved": 87,
+      "mbit_s": 3.87,
+      "reasons": [],
+      "chunks_per_s": 45.8,
+      "cpu_ms_per_chunk": 39.06
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.484,
+      "playable_s": 38.691,
+      "cpu_cores": 1.624,
+      "ram_mb": 1591,
+      "ram_peak_mb": 1592,
+      "bots_busy": 0.426,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 28.204,
+      "join_median_s": 0.5645,
+      "tps_age": 19.997,
+      "tps_beat": 19.997,
+      "longest_gap_s": 1.03,
+      "new_chunks": 30,
+      "chunks_seen": 1052,
+      "entities": 410,
+      "moved": 280,
+      "mbit_s": 118.59,
+      "reasons": [],
+      "chunks_per_s": 1.0,
+      "cpu_ms_per_chunk": 1624.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.594,
+      "playable_s": 38.069,
+      "cpu_cores": 1.712,
+      "ram_mb": 2022,
+      "ram_peak_mb": 2023,
+      "bots_busy": 0.423,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 27.473,
+      "join_median_s": 0.3311,
+      "tps_age": 20.018,
+      "tps_beat": 20.018,
+      "longest_gap_s": 1.026,
+      "new_chunks": 60,
+      "chunks_seen": 1061,
+      "entities": 408,
+      "moved": 282,
+      "mbit_s": 118.97,
+      "reasons": [],
+      "chunks_per_s": 2.0,
+      "cpu_ms_per_chunk": 856.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.367,
+      "playable_s": 38.457,
+      "cpu_cores": 1.589,
+      "ram_mb": 1705,
+      "ram_peak_mb": 1706,
+      "bots_busy": 0.417,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 28.087,
+      "join_median_s": 0.4967,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.046,
+      "new_chunks": 28,
+      "chunks_seen": 1038,
+      "entities": 399,
+      "moved": 284,
+      "mbit_s": 118.54,
+      "reasons": [],
+      "chunks_per_s": 0.93,
+      "cpu_ms_per_chunk": 1702.5
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.949,
+      "playable_s": 19.84,
+      "cpu_cores": 0.96,
+      "ram_mb": 1150,
+      "ram_peak_mb": 1174,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.889,
+      "join_median_s": 2.5693,
+      "tps_age": 19.998,
+      "tps_beat": 19.998,
+      "longest_gap_s": 1.005,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2151,
+      "moved": 2126,
+      "mbit_s": 7.02,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.686,
+      "playable_s": 19.651,
+      "cpu_cores": 0.967,
+      "ram_mb": 1151,
+      "ram_peak_mb": 1166,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.961,
+      "join_median_s": 2.5999,
+      "tps_age": 20.003,
+      "tps_beat": 20.003,
+      "longest_gap_s": 1.02,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2150,
+      "moved": 2127,
+      "mbit_s": 7.04,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 11.031,
+      "playable_s": 19.993,
+      "cpu_cores": 0.981,
+      "ram_mb": 1173,
+      "ram_peak_mb": 1187,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 8.958,
+      "join_median_s": 2.372,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.012,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2141,
+      "moved": 2128,
+      "mbit_s": 6.98,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.4.1",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 10.864,
+      "min": 10.749,
+      "max": 10.996
+     },
+     "playable_s": {
+      "median": 19.777,
+      "min": 19.538,
+      "max": 19.957
+     },
+     "cpu_cores": {
+      "median": 1.308,
+      "min": 1.286,
+      "max": 1.389
+     },
+     "ram_mb": {
+      "median": 1190,
+      "min": 1044,
+      "max": 1311
+     },
+     "ram_peak_mb": {
+      "median": 1192,
+      "min": 1077,
+      "max": 1312
+     },
+     "bots_busy": {
+      "median": 0.003,
+      "min": 0.003,
+      "max": 0.004
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 8.91,
+      "min": 8.785,
+      "max": 8.957
+     },
+     "join_median_s": {
+      "median": 2.5532,
+      "min": 2.5031,
+      "max": 2.5564
+     },
+     "tps_age": {
+      "median": 20.035,
+      "min": 20.015,
+      "max": 20.103
+     },
+     "tps_beat": {
+      "median": 20.035,
+      "min": 20.015,
+      "max": 20.103
+     },
+     "longest_gap_s": {
+      "median": 1.007,
+      "min": 1.006,
+      "max": 1.007
+     },
+     "new_chunks": {
+      "median": 220,
+      "min": 213,
+      "max": 220
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 154,
+      "min": 146,
+      "max": 155
+     },
+     "moved": {
+      "median": 149,
+      "min": 141,
+      "max": 152
+     },
+     "mbit_s": {
+      "median": 1.21,
+      "min": 1.19,
+      "max": 1.23
+     },
+     "chunks_per_s": {
+      "median": 22.0,
+      "min": 21.3,
+      "max": 22.0
+     },
+     "cpu_ms_per_chunk": {
+      "median": 60.38,
+      "min": 59.45,
+      "max": 63.14
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 10.826,
+      "min": 10.776,
+      "max": 10.9
+     },
+     "playable_s": {
+      "median": 22.175,
+      "min": 21.813,
+      "max": 22.622
+     },
+     "cpu_cores": {
+      "median": 1.765,
+      "min": 1.76,
+      "max": 1.789
+     },
+     "ram_mb": {
+      "median": 1682,
+      "min": 1656,
+      "max": 1687
+     },
+     "ram_peak_mb": {
+      "median": 1906,
+      "min": 1869,
+      "max": 1966
+     },
+     "bots_busy": {
+      "median": 0.028,
+      "min": 0.026,
+      "max": 0.028
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 11.269,
+      "min": 10.985,
+      "max": 11.842
+     },
+     "join_median_s": {
+      "median": 0.7548,
+      "min": 0.7142,
+      "max": 0.7613
+     },
+     "tps_age": {
+      "median": 20.012,
+      "min": 20.005,
+      "max": 20.017
+     },
+     "tps_beat": {
+      "median": 20.012,
+      "min": 20.005,
+      "max": 20.017
+     },
+     "longest_gap_s": {
+      "median": 1.031,
+      "min": 1.022,
+      "max": 1.032
+     },
+     "new_chunks": {
+      "median": 1372,
+      "min": 1363,
+      "max": 1374
+     },
+     "chunks_seen": {
+      "median": 2502,
+      "min": 2491,
+      "max": 2528
+     },
+     "entities": {
+      "median": 335,
+      "min": 330,
+      "max": 400
+     },
+     "moved": {
+      "median": 87,
+      "min": 87,
+      "max": 141
+     },
+     "mbit_s": {
+      "median": 3.87,
+      "min": 3.76,
+      "max": 3.97
+     },
+     "chunks_per_s": {
+      "median": 45.73,
+      "min": 45.43,
+      "max": 45.8
+     },
+     "cpu_ms_per_chunk": {
+      "median": 38.74,
+      "min": 38.59,
+      "max": 39.06
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 10.484,
+      "min": 10.367,
+      "max": 10.594
+     },
+     "playable_s": {
+      "median": 38.457,
+      "min": 38.069,
+      "max": 38.691
+     },
+     "cpu_cores": {
+      "median": 1.624,
+      "min": 1.589,
+      "max": 1.712
+     },
+     "ram_mb": {
+      "median": 1705,
+      "min": 1591,
+      "max": 2022
+     },
+     "ram_peak_mb": {
+      "median": 1706,
+      "min": 1592,
+      "max": 2023
+     },
+     "bots_busy": {
+      "median": 0.423,
+      "min": 0.417,
+      "max": 0.426
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 28.087,
+      "min": 27.473,
+      "max": 28.204
+     },
+     "join_median_s": {
+      "median": 0.4967,
+      "min": 0.3311,
+      "max": 0.5645
+     },
+     "tps_age": {
+      "median": 20.002,
+      "min": 19.997,
+      "max": 20.018
+     },
+     "tps_beat": {
+      "median": 20.002,
+      "min": 19.997,
+      "max": 20.018
+     },
+     "longest_gap_s": {
+      "median": 1.03,
+      "min": 1.026,
+      "max": 1.046
+     },
+     "new_chunks": {
+      "median": 30,
+      "min": 28,
+      "max": 60
+     },
+     "chunks_seen": {
+      "median": 1052,
+      "min": 1038,
+      "max": 1061
+     },
+     "entities": {
+      "median": 408,
+      "min": 399,
+      "max": 410
+     },
+     "moved": {
+      "median": 282,
+      "min": 280,
+      "max": 284
+     },
+     "mbit_s": {
+      "median": 118.59,
+      "min": 118.54,
+      "max": 118.97
+     },
+     "chunks_per_s": {
+      "median": 1.0,
+      "min": 0.93,
+      "max": 2.0
+     },
+     "cpu_ms_per_chunk": {
+      "median": 1624.0,
+      "min": 856.0,
+      "max": 1702.5
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 10.949,
+      "min": 10.686,
+      "max": 11.031
+     },
+     "playable_s": {
+      "median": 19.84,
+      "min": 19.651,
+      "max": 19.993
+     },
+     "cpu_cores": {
+      "median": 0.967,
+      "min": 0.96,
+      "max": 0.981
+     },
+     "ram_mb": {
+      "median": 1151,
+      "min": 1150,
+      "max": 1173
+     },
+     "ram_peak_mb": {
+      "median": 1174,
+      "min": 1166,
+      "max": 1187
+     },
+     "bots_busy": {
+      "median": 0.006,
+      "min": 0.006,
+      "max": 0.006
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 8.958,
+      "min": 8.889,
+      "max": 8.961
+     },
+     "join_median_s": {
+      "median": 2.5693,
+      "min": 2.372,
+      "max": 2.5999
+     },
+     "tps_age": {
+      "median": 20.0,
+      "min": 19.998,
+      "max": 20.003
+     },
+     "tps_beat": {
+      "median": 20.0,
+      "min": 19.998,
+      "max": 20.003
+     },
+     "longest_gap_s": {
+      "median": 1.012,
+      "min": 1.005,
+      "max": 1.02
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 2150,
+      "min": 2141,
+      "max": 2151
+     },
+     "moved": {
+      "median": 2127,
+      "min": 2126,
+      "max": 2128
+     },
+     "mbit_s": {
+      "median": 7.02,
+      "min": 6.98,
+      "max": 7.04
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 473,
+    "same": 0.995229
+   }
+  },
+  "folia": {
+   "title": "Folia",
+   "language": "Java",
+   "home": "https://papermc.io/software/folia",
+   "note": "Splits the world into regions that tick on their own: made for big servers whose players are spread out. Few threads for new land, like Paper.",
+   "build": "26.3 #31",
+   "channel": "stable",
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 10.077,
+      "playable_s": 20.907,
+      "cpu_cores": 1.303,
+      "ram_mb": 1089,
+      "ram_peak_mb": 1108,
+      "bots_busy": 0.003,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.826,
+      "join_median_s": 3.335,
+      "tps_age": 20.078,
+      "tps_beat": 20.078,
+      "longest_gap_s": 1.002,
+      "new_chunks": 217,
+      "chunks_seen": 473,
+      "entities": 141,
+      "moved": 140,
+      "mbit_s": 1.01,
+      "reasons": [],
+      "chunks_per_s": 21.7,
+      "cpu_ms_per_chunk": 60.05
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 10.122,
+      "playable_s": 20.993,
+      "cpu_cores": 1.26,
+      "ram_mb": 1087,
+      "ram_peak_mb": 1088,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.869,
+      "join_median_s": 3.2567,
+      "tps_age": 20.029,
+      "tps_beat": 20.029,
+      "longest_gap_s": 1.011,
+      "new_chunks": 220,
+      "chunks_seen": 473,
+      "entities": 143,
+      "moved": 143,
+      "mbit_s": 1.0,
+      "reasons": [],
+      "chunks_per_s": 22.0,
+      "cpu_ms_per_chunk": 57.27
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 9.923,
+      "playable_s": 20.592,
+      "cpu_cores": 1.238,
+      "ram_mb": 1157,
+      "ram_peak_mb": 1158,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.666,
+      "join_median_s": 3.2889,
+      "tps_age": 20.01,
+      "tps_beat": 20.01,
+      "longest_gap_s": 1.003,
+      "new_chunks": 213,
+      "chunks_seen": 473,
+      "entities": 143,
+      "moved": 138,
+      "mbit_s": 1.04,
+      "reasons": [],
+      "chunks_per_s": 21.3,
+      "cpu_ms_per_chunk": 58.12
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 9.969,
+      "playable_s": 22.406,
+      "cpu_cores": 1.674,
+      "ram_mb": 1507,
+      "ram_peak_mb": 1783,
+      "bots_busy": 0.018,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 12.434,
+      "join_median_s": 2.3769,
+      "tps_age": 20.013,
+      "tps_beat": 20.013,
+      "longest_gap_s": 1.043,
+      "new_chunks": 1263,
+      "chunks_seen": 2309,
+      "entities": 434,
+      "moved": 145,
+      "mbit_s": 2.37,
+      "reasons": [],
+      "chunks_per_s": 42.1,
+      "cpu_ms_per_chunk": 39.75
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 9.855,
+      "playable_s": 22.629,
+      "cpu_cores": 1.688,
+      "ram_mb": 1501,
+      "ram_peak_mb": 1750,
+      "bots_busy": 0.018,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 12.772,
+      "join_median_s": 2.3863,
+      "tps_age": 20.01,
+      "tps_beat": 20.01,
+      "longest_gap_s": 1.058,
+      "new_chunks": 1225,
+      "chunks_seen": 2247,
+      "entities": 538,
+      "moved": 161,
+      "mbit_s": 2.31,
+      "reasons": [],
+      "chunks_per_s": 40.83,
+      "cpu_ms_per_chunk": 41.33
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 9.846,
+      "playable_s": 22.642,
+      "cpu_cores": 1.673,
+      "ram_mb": 1555,
+      "ram_peak_mb": 1743,
+      "bots_busy": 0.017,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 12.793,
+      "join_median_s": 1.9571,
+      "tps_age": 20.01,
+      "tps_beat": 20.01,
+      "longest_gap_s": 1.049,
+      "new_chunks": 1281,
+      "chunks_seen": 2296,
+      "entities": 569,
+      "moved": 208,
+      "mbit_s": 2.46,
+      "reasons": [],
+      "chunks_per_s": 42.7,
+      "cpu_ms_per_chunk": 39.17
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 9.976,
+      "playable_s": 34.448,
+      "cpu_cores": 0.959,
+      "ram_mb": 1606,
+      "ram_peak_mb": 1606,
+      "bots_busy": 0.113,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 24.469,
+      "join_median_s": 0.4744,
+      "tps_age": 20.003,
+      "tps_beat": 20.003,
+      "longest_gap_s": 1.037,
+      "new_chunks": 36,
+      "chunks_seen": 1037,
+      "entities": 419,
+      "moved": 280,
+      "mbit_s": 48.94,
+      "reasons": [],
+      "chunks_per_s": 1.2,
+      "cpu_ms_per_chunk": 799.17
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 10.264,
+      "playable_s": 35.293,
+      "cpu_cores": 1.007,
+      "ram_mb": 1502,
+      "ram_peak_mb": 1502,
+      "bots_busy": 0.123,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 25.025,
+      "join_median_s": 0.4699,
+      "tps_age": 20.001,
+      "tps_beat": 20.001,
+      "longest_gap_s": 1.033,
+      "new_chunks": 31,
+      "chunks_seen": 1045,
+      "entities": 395,
+      "moved": 282,
+      "mbit_s": 48.28,
+      "reasons": [],
+      "chunks_per_s": 1.03,
+      "cpu_ms_per_chunk": 974.19
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 9.629,
+      "playable_s": 34.847,
+      "cpu_cores": 0.907,
+      "ram_mb": 2027,
+      "ram_peak_mb": 2027,
+      "bots_busy": 0.113,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 25.216,
+      "join_median_s": 0.4732,
+      "tps_age": 19.999,
+      "tps_beat": 19.999,
+      "longest_gap_s": 1.029,
+      "new_chunks": 58,
+      "chunks_seen": 1052,
+      "entities": 453,
+      "moved": 269,
+      "mbit_s": 48.97,
+      "reasons": [],
+      "chunks_per_s": 1.93,
+      "cpu_ms_per_chunk": 468.97
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 10.09,
+      "playable_s": 20.857,
+      "cpu_cores": 1.082,
+      "ram_mb": 1199,
+      "ram_peak_mb": 1206,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.763,
+      "join_median_s": 3.3715,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.017,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2149,
+      "moved": 2117,
+      "mbit_s": 6.61,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 10.021,
+      "playable_s": 20.782,
+      "cpu_cores": 0.941,
+      "ram_mb": 1188,
+      "ram_peak_mb": 1194,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.757,
+      "join_median_s": 3.3474,
+      "tps_age": 20.004,
+      "tps_beat": 20.004,
+      "longest_gap_s": 1.018,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2153,
+      "moved": 2118,
+      "mbit_s": 6.68,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 9.919,
+      "playable_s": 20.407,
+      "cpu_cores": 0.961,
+      "ram_mb": 1192,
+      "ram_peak_mb": 1199,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.484,
+      "join_median_s": 3.0459,
+      "tps_age": 19.998,
+      "tps_beat": 19.998,
+      "longest_gap_s": 1.013,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2158,
+      "moved": 2131,
+      "mbit_s": 6.76,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.3",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 10.077,
+      "min": 9.923,
+      "max": 10.122
+     },
+     "playable_s": {
+      "median": 20.907,
+      "min": 20.592,
+      "max": 20.993
+     },
+     "cpu_cores": {
+      "median": 1.26,
+      "min": 1.238,
+      "max": 1.303
+     },
+     "ram_mb": {
+      "median": 1089,
+      "min": 1087,
+      "max": 1157
+     },
+     "ram_peak_mb": {
+      "median": 1108,
+      "min": 1088,
+      "max": 1158
+     },
+     "bots_busy": {
+      "median": 0.002,
+      "min": 0.002,
+      "max": 0.003
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 10.826,
+      "min": 10.666,
+      "max": 10.869
+     },
+     "join_median_s": {
+      "median": 3.2889,
+      "min": 3.2567,
+      "max": 3.335
+     },
+     "tps_age": {
+      "median": 20.029,
+      "min": 20.01,
+      "max": 20.078
+     },
+     "tps_beat": {
+      "median": 20.029,
+      "min": 20.01,
+      "max": 20.078
+     },
+     "longest_gap_s": {
+      "median": 1.003,
+      "min": 1.002,
+      "max": 1.011
+     },
+     "new_chunks": {
+      "median": 217,
+      "min": 213,
+      "max": 220
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 143,
+      "min": 141,
+      "max": 143
+     },
+     "moved": {
+      "median": 140,
+      "min": 138,
+      "max": 143
+     },
+     "mbit_s": {
+      "median": 1.01,
+      "min": 1.0,
+      "max": 1.04
+     },
+     "chunks_per_s": {
+      "median": 21.7,
+      "min": 21.3,
+      "max": 22.0
+     },
+     "cpu_ms_per_chunk": {
+      "median": 58.12,
+      "min": 57.27,
+      "max": 60.05
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 9.855,
+      "min": 9.846,
+      "max": 9.969
+     },
+     "playable_s": {
+      "median": 22.629,
+      "min": 22.406,
+      "max": 22.642
+     },
+     "cpu_cores": {
+      "median": 1.674,
+      "min": 1.673,
+      "max": 1.688
+     },
+     "ram_mb": {
+      "median": 1507,
+      "min": 1501,
+      "max": 1555
+     },
+     "ram_peak_mb": {
+      "median": 1750,
+      "min": 1743,
+      "max": 1783
+     },
+     "bots_busy": {
+      "median": 0.018,
+      "min": 0.017,
+      "max": 0.018
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 12.772,
+      "min": 12.434,
+      "max": 12.793
+     },
+     "join_median_s": {
+      "median": 2.3769,
+      "min": 1.9571,
+      "max": 2.3863
+     },
+     "tps_age": {
+      "median": 20.01,
+      "min": 20.01,
+      "max": 20.013
+     },
+     "tps_beat": {
+      "median": 20.01,
+      "min": 20.01,
+      "max": 20.013
+     },
+     "longest_gap_s": {
+      "median": 1.049,
+      "min": 1.043,
+      "max": 1.058
+     },
+     "new_chunks": {
+      "median": 1263,
+      "min": 1225,
+      "max": 1281
+     },
+     "chunks_seen": {
+      "median": 2296,
+      "min": 2247,
+      "max": 2309
+     },
+     "entities": {
+      "median": 538,
+      "min": 434,
+      "max": 569
+     },
+     "moved": {
+      "median": 161,
+      "min": 145,
+      "max": 208
+     },
+     "mbit_s": {
+      "median": 2.37,
+      "min": 2.31,
+      "max": 2.46
+     },
+     "chunks_per_s": {
+      "median": 42.1,
+      "min": 40.83,
+      "max": 42.7
+     },
+     "cpu_ms_per_chunk": {
+      "median": 39.75,
+      "min": 39.17,
+      "max": 41.33
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 9.976,
+      "min": 9.629,
+      "max": 10.264
+     },
+     "playable_s": {
+      "median": 34.847,
+      "min": 34.448,
+      "max": 35.293
+     },
+     "cpu_cores": {
+      "median": 0.959,
+      "min": 0.907,
+      "max": 1.007
+     },
+     "ram_mb": {
+      "median": 1606,
+      "min": 1502,
+      "max": 2027
+     },
+     "ram_peak_mb": {
+      "median": 1606,
+      "min": 1502,
+      "max": 2027
+     },
+     "bots_busy": {
+      "median": 0.113,
+      "min": 0.113,
+      "max": 0.123
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 25.025,
+      "min": 24.469,
+      "max": 25.216
+     },
+     "join_median_s": {
+      "median": 0.4732,
+      "min": 0.4699,
+      "max": 0.4744
+     },
+     "tps_age": {
+      "median": 20.001,
+      "min": 19.999,
+      "max": 20.003
+     },
+     "tps_beat": {
+      "median": 20.001,
+      "min": 19.999,
+      "max": 20.003
+     },
+     "longest_gap_s": {
+      "median": 1.033,
+      "min": 1.029,
+      "max": 1.037
+     },
+     "new_chunks": {
+      "median": 36,
+      "min": 31,
+      "max": 58
+     },
+     "chunks_seen": {
+      "median": 1045,
+      "min": 1037,
+      "max": 1052
+     },
+     "entities": {
+      "median": 419,
+      "min": 395,
+      "max": 453
+     },
+     "moved": {
+      "median": 280,
+      "min": 269,
+      "max": 282
+     },
+     "mbit_s": {
+      "median": 48.94,
+      "min": 48.28,
+      "max": 48.97
+     },
+     "chunks_per_s": {
+      "median": 1.2,
+      "min": 1.03,
+      "max": 1.93
+     },
+     "cpu_ms_per_chunk": {
+      "median": 799.17,
+      "min": 468.97,
+      "max": 974.19
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 10.021,
+      "min": 9.919,
+      "max": 10.09
+     },
+     "playable_s": {
+      "median": 20.782,
+      "min": 20.407,
+      "max": 20.857
+     },
+     "cpu_cores": {
+      "median": 0.961,
+      "min": 0.941,
+      "max": 1.082
+     },
+     "ram_mb": {
+      "median": 1192,
+      "min": 1188,
+      "max": 1199
+     },
+     "ram_peak_mb": {
+      "median": 1199,
+      "min": 1194,
+      "max": 1206
+     },
+     "bots_busy": {
+      "median": 0.005,
+      "min": 0.005,
+      "max": 0.006
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 10.757,
+      "min": 10.484,
+      "max": 10.763
+     },
+     "join_median_s": {
+      "median": 3.3474,
+      "min": 3.0459,
+      "max": 3.3715
+     },
+     "tps_age": {
+      "median": 20.002,
+      "min": 19.998,
+      "max": 20.004
+     },
+     "tps_beat": {
+      "median": 20.002,
+      "min": 19.998,
+      "max": 20.004
+     },
+     "longest_gap_s": {
+      "median": 1.017,
+      "min": 1.013,
+      "max": 1.018
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 2153,
+      "min": 2149,
+      "max": 2158
+     },
+     "moved": {
+      "median": 2118,
+      "min": 2117,
+      "max": 2131
+     },
+     "mbit_s": {
+      "median": 6.68,
+      "min": 6.61,
+      "max": 6.76
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 450,
+    "same": 0.996543
+   }
+  },
+  "fabric": {
+   "title": "Fabric + mods",
+   "language": "Java",
+   "home": "https://fabricmc.net",
+   "note": "With the usual speed mods: Lithium, C2ME and FerriteCore.",
+   "build": "26.4.1 loader 0.20.1, lithium mc26.4-0.27.1-fabric, c2me-fabric 0.4.2-alpha.0.175+26.4.1, ferrite-core 9.0.0-fabric",
+   "channel": null,
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.066,
+      "playable_s": 20.612,
+      "cpu_cores": 1.471,
+      "ram_mb": 1002,
+      "ram_peak_mb": 1004,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.544,
+      "join_median_s": 2.9072,
+      "tps_age": 20.008,
+      "tps_beat": 20.008,
+      "longest_gap_s": 1.004,
+      "new_chunks": 142,
+      "chunks_seen": 473,
+      "entities": 268,
+      "moved": 179,
+      "mbit_s": 0.85,
+      "reasons": [],
+      "chunks_per_s": 14.2,
+      "cpu_ms_per_chunk": 103.59
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.153,
+      "playable_s": 21.502,
+      "cpu_cores": 1.382,
+      "ram_mb": 1096,
+      "ram_peak_mb": 1098,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 11.345,
+      "join_median_s": 3.0641,
+      "tps_age": 20.015,
+      "tps_beat": 20.015,
+      "longest_gap_s": 1.002,
+      "new_chunks": 133,
+      "chunks_seen": 473,
+      "entities": 275,
+      "moved": 183,
+      "mbit_s": 0.82,
+      "reasons": [],
+      "chunks_per_s": 13.3,
+      "cpu_ms_per_chunk": 103.91
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 9.766,
+      "playable_s": 23.757,
+      "cpu_cores": 1.833,
+      "ram_mb": 1048,
+      "ram_peak_mb": 1083,
+      "bots_busy": 0.003,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 13.988,
+      "join_median_s": 2.9014,
+      "tps_age": 20.485,
+      "tps_beat": 20.485,
+      "longest_gap_s": 1.014,
+      "new_chunks": 125,
+      "chunks_seen": 473,
+      "entities": 265,
+      "moved": 173,
+      "mbit_s": 0.77,
+      "reasons": [],
+      "chunks_per_s": 12.5,
+      "cpu_ms_per_chunk": 146.64
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.259,
+      "playable_s": 26.312,
+      "cpu_cores": 2.064,
+      "ram_mb": 1497,
+      "ram_peak_mb": 1729,
+      "bots_busy": 0.038,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 16.05,
+      "join_median_s": 1.6789,
+      "tps_age": 20.008,
+      "tps_beat": 20.008,
+      "longest_gap_s": 1.016,
+      "new_chunks": 1399,
+      "chunks_seen": 2459,
+      "entities": 767,
+      "moved": 399,
+      "mbit_s": 10.63,
+      "reasons": [],
+      "chunks_per_s": 46.63,
+      "cpu_ms_per_chunk": 44.25
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.151,
+      "playable_s": 26.545,
+      "cpu_cores": 2.074,
+      "ram_mb": 1446,
+      "ram_peak_mb": 1606,
+      "bots_busy": 0.035,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 16.391,
+      "join_median_s": 1.216,
+      "tps_age": 20.016,
+      "tps_beat": 20.016,
+      "longest_gap_s": 1.026,
+      "new_chunks": 1402,
+      "chunks_seen": 2461,
+      "entities": 705,
+      "moved": 375,
+      "mbit_s": 10.7,
+      "reasons": [],
+      "chunks_per_s": 46.73,
+      "cpu_ms_per_chunk": 44.38
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.32,
+      "playable_s": 25.983,
+      "cpu_cores": 2.083,
+      "ram_mb": 1424,
+      "ram_peak_mb": 1604,
+      "bots_busy": 0.035,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 15.66,
+      "join_median_s": 1.1444,
+      "tps_age": 20.008,
+      "tps_beat": 20.008,
+      "longest_gap_s": 1.02,
+      "new_chunks": 1414,
+      "chunks_seen": 2480,
+      "entities": 664,
+      "moved": 335,
+      "mbit_s": 10.78,
+      "reasons": [],
+      "chunks_per_s": 47.13,
+      "cpu_ms_per_chunk": 44.19
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 9.794,
+      "playable_s": 41.247,
+      "cpu_cores": 2.109,
+      "ram_mb": 2049,
+      "ram_peak_mb": 2049,
+      "bots_busy": 0.297,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 31.45,
+      "join_median_s": 1.0491,
+      "tps_age": 21.153,
+      "tps_beat": 21.153,
+      "longest_gap_s": 1.273,
+      "new_chunks": 130,
+      "chunks_seen": 1062,
+      "entities": 740,
+      "moved": 406,
+      "mbit_s": 79.21,
+      "reasons": [],
+      "chunks_per_s": 4.33,
+      "cpu_ms_per_chunk": 486.62
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.232,
+      "playable_s": 42.603,
+      "cpu_cores": 2.19,
+      "ram_mb": 1744,
+      "ram_peak_mb": 1744,
+      "bots_busy": 0.307,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 32.368,
+      "join_median_s": 0.9617,
+      "tps_age": 22.556,
+      "tps_beat": 22.556,
+      "longest_gap_s": 1.18,
+      "new_chunks": 92,
+      "chunks_seen": 1033,
+      "entities": 685,
+      "moved": 418,
+      "mbit_s": 81.69,
+      "reasons": [],
+      "chunks_per_s": 3.07,
+      "cpu_ms_per_chunk": 714.13
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.363,
+      "playable_s": 44.439,
+      "cpu_cores": 1.901,
+      "ram_mb": 1818,
+      "ram_peak_mb": 1819,
+      "bots_busy": 0.276,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 34.071,
+      "join_median_s": 1.3802,
+      "tps_age": 20.035,
+      "tps_beat": 20.035,
+      "longest_gap_s": 1.367,
+      "new_chunks": 41,
+      "chunks_seen": 1051,
+      "entities": 702,
+      "moved": 476,
+      "mbit_s": 78.94,
+      "reasons": [],
+      "chunks_per_s": 1.37,
+      "cpu_ms_per_chunk": 1390.98
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.486,
+      "playable_s": 21.582,
+      "cpu_cores": 1.124,
+      "ram_mb": 1059,
+      "ram_peak_mb": 1059,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 11.091,
+      "join_median_s": 3.1666,
+      "tps_age": 20.001,
+      "tps_beat": 20.001,
+      "longest_gap_s": 1.01,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2283,
+      "moved": 2157,
+      "mbit_s": 7.07,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.043,
+      "playable_s": 20.828,
+      "cpu_cores": 0.991,
+      "ram_mb": 1118,
+      "ram_peak_mb": 1118,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 10.782,
+      "join_median_s": 3.0897,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.01,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2309,
+      "moved": 2180,
+      "mbit_s": 7.07,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 10.052,
+      "playable_s": 21.261,
+      "cpu_cores": 0.95,
+      "ram_mb": 1130,
+      "ram_peak_mb": 1130,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 11.206,
+      "join_median_s": 3.0136,
+      "tps_age": 20.003,
+      "tps_beat": 20.003,
+      "longest_gap_s": 1.013,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2285,
+      "moved": 2154,
+      "mbit_s": 7.01,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.4.1",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 10.066,
+      "min": 9.766,
+      "max": 10.153
+     },
+     "playable_s": {
+      "median": 21.502,
+      "min": 20.612,
+      "max": 23.757
+     },
+     "cpu_cores": {
+      "median": 1.471,
+      "min": 1.382,
+      "max": 1.833
+     },
+     "ram_mb": {
+      "median": 1048,
+      "min": 1002,
+      "max": 1096
+     },
+     "ram_peak_mb": {
+      "median": 1083,
+      "min": 1004,
+      "max": 1098
+     },
+     "bots_busy": {
+      "median": 0.002,
+      "min": 0.002,
+      "max": 0.003
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 11.345,
+      "min": 10.544,
+      "max": 13.988
+     },
+     "join_median_s": {
+      "median": 2.9072,
+      "min": 2.9014,
+      "max": 3.0641
+     },
+     "tps_age": {
+      "median": 20.015,
+      "min": 20.008,
+      "max": 20.485
+     },
+     "tps_beat": {
+      "median": 20.015,
+      "min": 20.008,
+      "max": 20.485
+     },
+     "longest_gap_s": {
+      "median": 1.004,
+      "min": 1.002,
+      "max": 1.014
+     },
+     "new_chunks": {
+      "median": 133,
+      "min": 125,
+      "max": 142
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 268,
+      "min": 265,
+      "max": 275
+     },
+     "moved": {
+      "median": 179,
+      "min": 173,
+      "max": 183
+     },
+     "mbit_s": {
+      "median": 0.82,
+      "min": 0.77,
+      "max": 0.85
+     },
+     "chunks_per_s": {
+      "median": 13.3,
+      "min": 12.5,
+      "max": 14.2
+     },
+     "cpu_ms_per_chunk": {
+      "median": 103.91,
+      "min": 103.59,
+      "max": 146.64
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 10.259,
+      "min": 10.151,
+      "max": 10.32
+     },
+     "playable_s": {
+      "median": 26.312,
+      "min": 25.983,
+      "max": 26.545
+     },
+     "cpu_cores": {
+      "median": 2.074,
+      "min": 2.064,
+      "max": 2.083
+     },
+     "ram_mb": {
+      "median": 1446,
+      "min": 1424,
+      "max": 1497
+     },
+     "ram_peak_mb": {
+      "median": 1606,
+      "min": 1604,
+      "max": 1729
+     },
+     "bots_busy": {
+      "median": 0.035,
+      "min": 0.035,
+      "max": 0.038
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 16.05,
+      "min": 15.66,
+      "max": 16.391
+     },
+     "join_median_s": {
+      "median": 1.216,
+      "min": 1.1444,
+      "max": 1.6789
+     },
+     "tps_age": {
+      "median": 20.008,
+      "min": 20.008,
+      "max": 20.016
+     },
+     "tps_beat": {
+      "median": 20.008,
+      "min": 20.008,
+      "max": 20.016
+     },
+     "longest_gap_s": {
+      "median": 1.02,
+      "min": 1.016,
+      "max": 1.026
+     },
+     "new_chunks": {
+      "median": 1402,
+      "min": 1399,
+      "max": 1414
+     },
+     "chunks_seen": {
+      "median": 2461,
+      "min": 2459,
+      "max": 2480
+     },
+     "entities": {
+      "median": 705,
+      "min": 664,
+      "max": 767
+     },
+     "moved": {
+      "median": 375,
+      "min": 335,
+      "max": 399
+     },
+     "mbit_s": {
+      "median": 10.7,
+      "min": 10.63,
+      "max": 10.78
+     },
+     "chunks_per_s": {
+      "median": 46.73,
+      "min": 46.63,
+      "max": 47.13
+     },
+     "cpu_ms_per_chunk": {
+      "median": 44.25,
+      "min": 44.19,
+      "max": 44.38
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 10.232,
+      "min": 9.794,
+      "max": 10.363
+     },
+     "playable_s": {
+      "median": 42.603,
+      "min": 41.247,
+      "max": 44.439
+     },
+     "cpu_cores": {
+      "median": 2.109,
+      "min": 1.901,
+      "max": 2.19
+     },
+     "ram_mb": {
+      "median": 1818,
+      "min": 1744,
+      "max": 2049
+     },
+     "ram_peak_mb": {
+      "median": 1819,
+      "min": 1744,
+      "max": 2049
+     },
+     "bots_busy": {
+      "median": 0.297,
+      "min": 0.276,
+      "max": 0.307
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 32.368,
+      "min": 31.45,
+      "max": 34.071
+     },
+     "join_median_s": {
+      "median": 1.0491,
+      "min": 0.9617,
+      "max": 1.3802
+     },
+     "tps_age": {
+      "median": 21.153,
+      "min": 20.035,
+      "max": 22.556
+     },
+     "tps_beat": {
+      "median": 21.153,
+      "min": 20.035,
+      "max": 22.556
+     },
+     "longest_gap_s": {
+      "median": 1.273,
+      "min": 1.18,
+      "max": 1.367
+     },
+     "new_chunks": {
+      "median": 92,
+      "min": 41,
+      "max": 130
+     },
+     "chunks_seen": {
+      "median": 1051,
+      "min": 1033,
+      "max": 1062
+     },
+     "entities": {
+      "median": 702,
+      "min": 685,
+      "max": 740
+     },
+     "moved": {
+      "median": 418,
+      "min": 406,
+      "max": 476
+     },
+     "mbit_s": {
+      "median": 79.21,
+      "min": 78.94,
+      "max": 81.69
+     },
+     "chunks_per_s": {
+      "median": 3.07,
+      "min": 1.37,
+      "max": 4.33
+     },
+     "cpu_ms_per_chunk": {
+      "median": 714.13,
+      "min": 486.62,
+      "max": 1390.98
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 10.052,
+      "min": 10.043,
+      "max": 10.486
+     },
+     "playable_s": {
+      "median": 21.261,
+      "min": 20.828,
+      "max": 21.582
+     },
+     "cpu_cores": {
+      "median": 0.991,
+      "min": 0.95,
+      "max": 1.124
+     },
+     "ram_mb": {
+      "median": 1118,
+      "min": 1059,
+      "max": 1130
+     },
+     "ram_peak_mb": {
+      "median": 1118,
+      "min": 1059,
+      "max": 1130
+     },
+     "bots_busy": {
+      "median": 0.006,
+      "min": 0.005,
+      "max": 0.006
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 11.091,
+      "min": 10.782,
+      "max": 11.206
+     },
+     "join_median_s": {
+      "median": 3.0897,
+      "min": 3.0136,
+      "max": 3.1666
+     },
+     "tps_age": {
+      "median": 20.002,
+      "min": 20.001,
+      "max": 20.003
+     },
+     "tps_beat": {
+      "median": 20.002,
+      "min": 20.001,
+      "max": 20.003
+     },
+     "longest_gap_s": {
+      "median": 1.01,
+      "min": 1.01,
+      "max": 1.013
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 2285,
+      "min": 2283,
+      "max": 2309
+     },
+     "moved": {
+      "median": 2157,
+      "min": 2154,
+      "max": 2180
+     },
+     "mbit_s": {
+      "median": 7.07,
+      "min": 7.01,
+      "max": 7.07
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 473,
+    "same": 0.995401
+   }
+  },
+  "pumpkin": {
+   "title": "Pumpkin",
+   "language": "Rust",
+   "home": "https://pumpkinmc.org",
+   "note": "Still being written: parts of the game are missing, and what is missing costs no time.",
+   "build": "master ecc0710 (27 Dec 2026)",
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.064,
+      "playable_s": 3.932,
+      "cpu_cores": 0.367,
+      "ram_mb": 214,
+      "ram_peak_mb": 215,
+      "bots_busy": 0.001,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.865,
+      "join_median_s": 0.7738,
+      "tps_age": 20.01,
+      "tps_beat": 20.01,
+      "longest_gap_s": 1.003,
+      "new_chunks": 120,
+      "chunks_seen": 473,
+      "entities": 279,
+      "moved": 184,
+      "mbit_s": 0.67,
+      "reasons": [],
+      "chunks_per_s": 12.0,
+      "cpu_ms_per_chunk": 30.58
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.032,
+      "playable_s": 3.843,
+      "cpu_cores": 0.372,
+      "ram_mb": 215,
+      "ram_peak_mb": 217,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.809,
+      "join_median_s": 0.7126,
+      "tps_age": 20.016,
+      "tps_beat": 20.016,
+      "longest_gap_s": 1.001,
+      "new_chunks": 112,
+      "chunks_seen": 473,
+      "entities": 273,
+      "moved": 178,
+      "mbit_s": 0.63,
+      "reasons": [],
+      "chunks_per_s": 11.2,
+      "cpu_ms_per_chunk": 33.21
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.063,
+      "playable_s": 3.875,
+      "cpu_cores": 0.362,
+      "ram_mb": 215,
+      "ram_peak_mb": 217,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.809,
+      "join_median_s": 0.7503,
+      "tps_age": 20.004,
+      "tps_beat": 20.004,
+      "longest_gap_s": 1.002,
+      "new_chunks": 118,
+      "chunks_seen": 473,
+      "entities": 277,
+      "moved": 182,
+      "mbit_s": 0.66,
+      "reasons": [],
+      "chunks_per_s": 11.8,
+      "cpu_ms_per_chunk": 30.68
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.065,
+      "playable_s": 5.194,
+      "cpu_cores": 2.393,
+      "ram_mb": 593,
+      "ram_peak_mb": 740,
+      "bots_busy": 0.043,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 5.126,
+      "join_median_s": 0.02,
+      "tps_age": 19.99,
+      "tps_beat": 19.99,
+      "longest_gap_s": 1.022,
+      "new_chunks": 4295,
+      "chunks_seen": 6088,
+      "entities": 659,
+      "moved": 275,
+      "mbit_s": 23.73,
+      "reasons": [],
+      "chunks_per_s": 143.17,
+      "cpu_ms_per_chunk": 16.71
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.064,
+      "playable_s": 4.981,
+      "cpu_cores": 2.376,
+      "ram_mb": 592,
+      "ram_peak_mb": 738,
+      "bots_busy": 0.044,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 4.915,
+      "join_median_s": 0.0202,
+      "tps_age": 20.019,
+      "tps_beat": 20.019,
+      "longest_gap_s": 1.045,
+      "new_chunks": 4280,
+      "chunks_seen": 6073,
+      "entities": 728,
+      "moved": 311,
+      "mbit_s": 23.63,
+      "reasons": [],
+      "chunks_per_s": 142.67,
+      "cpu_ms_per_chunk": 16.65
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.066,
+      "playable_s": 5.032,
+      "cpu_cores": 2.342,
+      "ram_mb": 594,
+      "ram_peak_mb": 738,
+      "bots_busy": 0.041,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 4.963,
+      "join_median_s": 0.0177,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.037,
+      "new_chunks": 4375,
+      "chunks_seen": 6164,
+      "entities": 626,
+      "moved": 247,
+      "mbit_s": 23.99,
+      "reasons": [],
+      "chunks_per_s": 145.83,
+      "cpu_ms_per_chunk": 16.06
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.065,
+      "playable_s": 20.323,
+      "cpu_cores": 1.066,
+      "ram_mb": 466,
+      "ram_peak_mb": 470,
+      "bots_busy": 0.13,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.255,
+      "join_median_s": 0.0196,
+      "tps_age": 19.997,
+      "tps_beat": 19.997,
+      "longest_gap_s": 1.033,
+      "new_chunks": 23,
+      "chunks_seen": 1018,
+      "entities": 689,
+      "moved": 430,
+      "mbit_s": 63.06,
+      "reasons": [],
+      "chunks_per_s": 0.77,
+      "cpu_ms_per_chunk": 1389.57
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.064,
+      "playable_s": 20.211,
+      "cpu_cores": 1.074,
+      "ram_mb": 464,
+      "ram_peak_mb": 467,
+      "bots_busy": 0.131,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.145,
+      "join_median_s": 0.0176,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.02,
+      "new_chunks": 23,
+      "chunks_seen": 1018,
+      "entities": 649,
+      "moved": 390,
+      "mbit_s": 64.14,
+      "reasons": [],
+      "chunks_per_s": 0.77,
+      "cpu_ms_per_chunk": 1400.87
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.069,
+      "playable_s": 20.319,
+      "cpu_cores": 0.974,
+      "ram_mb": 465,
+      "ram_peak_mb": 468,
+      "bots_busy": 0.102,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.247,
+      "join_median_s": 0.0163,
+      "tps_age": 20.004,
+      "tps_beat": 20.004,
+      "longest_gap_s": 1.019,
+      "new_chunks": 23,
+      "chunks_seen": 1018,
+      "entities": 657,
+      "moved": 400,
+      "mbit_s": 61.51,
+      "reasons": [],
+      "chunks_per_s": 0.77,
+      "cpu_ms_per_chunk": 1270.43
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.066,
+      "playable_s": 3.932,
+      "cpu_cores": 0.771,
+      "ram_mb": 322,
+      "ram_peak_mb": 331,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.863,
+      "join_median_s": 0.7663,
+      "tps_age": 20.001,
+      "tps_beat": 20.001,
+      "longest_gap_s": 1.008,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2293,
+      "moved": 2175,
+      "mbit_s": 6.7,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.076,
+      "playable_s": 3.895,
+      "cpu_cores": 0.71,
+      "ram_mb": 318,
+      "ram_peak_mb": 326,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.817,
+      "join_median_s": 0.7561,
+      "tps_age": 20.001,
+      "tps_beat": 20.001,
+      "longest_gap_s": 1.005,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2305,
+      "moved": 2185,
+      "mbit_s": 6.74,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 0.064,
+      "playable_s": 3.928,
+      "cpu_cores": 0.658,
+      "ram_mb": 319,
+      "ram_peak_mb": 325,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 3.862,
+      "join_median_s": 0.7631,
+      "tps_age": 19.998,
+      "tps_beat": 19.998,
+      "longest_gap_s": 1.004,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2441,
+      "moved": 2262,
+      "mbit_s": 5.65,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.4.1",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 0.063,
+      "min": 0.032,
+      "max": 0.064
+     },
+     "playable_s": {
+      "median": 3.875,
+      "min": 3.843,
+      "max": 3.932
+     },
+     "cpu_cores": {
+      "median": 0.367,
+      "min": 0.362,
+      "max": 0.372
+     },
+     "ram_mb": {
+      "median": 215,
+      "min": 214,
+      "max": 215
+     },
+     "ram_peak_mb": {
+      "median": 217,
+      "min": 215,
+      "max": 217
+     },
+     "bots_busy": {
+      "median": 0.002,
+      "min": 0.001,
+      "max": 0.002
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 3.809,
+      "min": 3.809,
+      "max": 3.865
+     },
+     "join_median_s": {
+      "median": 0.7503,
+      "min": 0.7126,
+      "max": 0.7738
+     },
+     "tps_age": {
+      "median": 20.01,
+      "min": 20.004,
+      "max": 20.016
+     },
+     "tps_beat": {
+      "median": 20.01,
+      "min": 20.004,
+      "max": 20.016
+     },
+     "longest_gap_s": {
+      "median": 1.002,
+      "min": 1.001,
+      "max": 1.003
+     },
+     "new_chunks": {
+      "median": 118,
+      "min": 112,
+      "max": 120
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 277,
+      "min": 273,
+      "max": 279
+     },
+     "moved": {
+      "median": 182,
+      "min": 178,
+      "max": 184
+     },
+     "mbit_s": {
+      "median": 0.66,
+      "min": 0.63,
+      "max": 0.67
+     },
+     "chunks_per_s": {
+      "median": 11.8,
+      "min": 11.2,
+      "max": 12.0
+     },
+     "cpu_ms_per_chunk": {
+      "median": 30.68,
+      "min": 30.58,
+      "max": 33.21
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 0.065,
+      "min": 0.064,
+      "max": 0.066
+     },
+     "playable_s": {
+      "median": 5.032,
+      "min": 4.981,
+      "max": 5.194
+     },
+     "cpu_cores": {
+      "median": 2.376,
+      "min": 2.342,
+      "max": 2.393
+     },
+     "ram_mb": {
+      "median": 593,
+      "min": 592,
+      "max": 594
+     },
+     "ram_peak_mb": {
+      "median": 738,
+      "min": 738,
+      "max": 740
+     },
+     "bots_busy": {
+      "median": 0.043,
+      "min": 0.041,
+      "max": 0.044
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 4.963,
+      "min": 4.915,
+      "max": 5.126
+     },
+     "join_median_s": {
+      "median": 0.02,
+      "min": 0.0177,
+      "max": 0.0202
+     },
+     "tps_age": {
+      "median": 20.002,
+      "min": 19.99,
+      "max": 20.019
+     },
+     "tps_beat": {
+      "median": 20.002,
+      "min": 19.99,
+      "max": 20.019
+     },
+     "longest_gap_s": {
+      "median": 1.037,
+      "min": 1.022,
+      "max": 1.045
+     },
+     "new_chunks": {
+      "median": 4295,
+      "min": 4280,
+      "max": 4375
+     },
+     "chunks_seen": {
+      "median": 6088,
+      "min": 6073,
+      "max": 6164
+     },
+     "entities": {
+      "median": 659,
+      "min": 626,
+      "max": 728
+     },
+     "moved": {
+      "median": 275,
+      "min": 247,
+      "max": 311
+     },
+     "mbit_s": {
+      "median": 23.73,
+      "min": 23.63,
+      "max": 23.99
+     },
+     "chunks_per_s": {
+      "median": 143.17,
+      "min": 142.67,
+      "max": 145.83
+     },
+     "cpu_ms_per_chunk": {
+      "median": 16.65,
+      "min": 16.06,
+      "max": 16.71
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 0.065,
+      "min": 0.064,
+      "max": 0.069
+     },
+     "playable_s": {
+      "median": 20.319,
+      "min": 20.211,
+      "max": 20.323
+     },
+     "cpu_cores": {
+      "median": 1.066,
+      "min": 0.974,
+      "max": 1.074
+     },
+     "ram_mb": {
+      "median": 465,
+      "min": 464,
+      "max": 466
+     },
+     "ram_peak_mb": {
+      "median": 468,
+      "min": 467,
+      "max": 470
+     },
+     "bots_busy": {
+      "median": 0.13,
+      "min": 0.102,
+      "max": 0.131
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 20.247,
+      "min": 20.145,
+      "max": 20.255
+     },
+     "join_median_s": {
+      "median": 0.0176,
+      "min": 0.0163,
+      "max": 0.0196
+     },
+     "tps_age": {
+      "median": 20.002,
+      "min": 19.997,
+      "max": 20.004
+     },
+     "tps_beat": {
+      "median": 20.002,
+      "min": 19.997,
+      "max": 20.004
+     },
+     "longest_gap_s": {
+      "median": 1.02,
+      "min": 1.019,
+      "max": 1.033
+     },
+     "new_chunks": {
+      "median": 23,
+      "min": 23,
+      "max": 23
+     },
+     "chunks_seen": {
+      "median": 1018,
+      "min": 1018,
+      "max": 1018
+     },
+     "entities": {
+      "median": 657,
+      "min": 649,
+      "max": 689
+     },
+     "moved": {
+      "median": 400,
+      "min": 390,
+      "max": 430
+     },
+     "mbit_s": {
+      "median": 63.06,
+      "min": 61.51,
+      "max": 64.14
+     },
+     "chunks_per_s": {
+      "median": 0.77,
+      "min": 0.77,
+      "max": 0.77
+     },
+     "cpu_ms_per_chunk": {
+      "median": 1389.57,
+      "min": 1270.43,
+      "max": 1400.87
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 0.066,
+      "min": 0.064,
+      "max": 0.076
+     },
+     "playable_s": {
+      "median": 3.928,
+      "min": 3.895,
+      "max": 3.932
+     },
+     "cpu_cores": {
+      "median": 0.71,
+      "min": 0.658,
+      "max": 0.771
+     },
+     "ram_mb": {
+      "median": 319,
+      "min": 318,
+      "max": 322
+     },
+     "ram_peak_mb": {
+      "median": 326,
+      "min": 325,
+      "max": 331
+     },
+     "bots_busy": {
+      "median": 0.006,
+      "min": 0.005,
+      "max": 0.006
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 3.862,
+      "min": 3.817,
+      "max": 3.863
+     },
+     "join_median_s": {
+      "median": 0.7631,
+      "min": 0.7561,
+      "max": 0.7663
+     },
+     "tps_age": {
+      "median": 20.001,
+      "min": 19.998,
+      "max": 20.001
+     },
+     "tps_beat": {
+      "median": 20.001,
+      "min": 19.998,
+      "max": 20.001
+     },
+     "longest_gap_s": {
+      "median": 1.005,
+      "min": 1.004,
+      "max": 1.008
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 2305,
+      "min": 2293,
+      "max": 2441
+     },
+     "moved": {
+      "median": 2185,
+      "min": 2175,
+      "max": 2262
+     },
+     "mbit_s": {
+      "median": 6.7,
+      "min": 5.65,
+      "max": 6.74
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 436,
+    "same": 0.915253
+   }
+  },
+  "steelmc": {
+   "title": "SteelMC",
+   "language": "Rust",
+   "home": "https://steelmc.dev",
+   "note": "Still being written: parts of the game are missing, and what is missing costs no time.",
+   "build": "master d0849d5 (27 Dec 2026)",
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.132,
+      "playable_s": 2.399,
+      "cpu_cores": 0.142,
+      "ram_mb": 290,
+      "ram_peak_mb": 304,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 1.264,
+      "join_median_s": 0.1361,
+      "tps_age": 20.002,
+      "tps_beat": 20.002,
+      "longest_gap_s": 1.0,
+      "new_chunks": 99,
+      "chunks_seen": 473,
+      "entities": 135,
+      "moved": 58,
+      "mbit_s": 0.42,
+      "reasons": [],
+      "chunks_per_s": 9.9,
+      "cpu_ms_per_chunk": 14.34
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 0.969,
+      "playable_s": 2.183,
+      "cpu_cores": 0.168,
+      "ram_mb": 286,
+      "ram_peak_mb": 296,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 1.211,
+      "join_median_s": 0.145,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.001,
+      "new_chunks": 114,
+      "chunks_seen": 473,
+      "entities": 139,
+      "moved": 52,
+      "mbit_s": 0.49,
+      "reasons": [],
+      "chunks_per_s": 11.4,
+      "cpu_ms_per_chunk": 14.74
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.01,
+      "playable_s": 2.22,
+      "cpu_cores": 0.161,
+      "ram_mb": 293,
+      "ram_peak_mb": 317,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 1.207,
+      "join_median_s": 0.1322,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.0,
+      "new_chunks": 103,
+      "chunks_seen": 473,
+      "entities": 122,
+      "moved": 48,
+      "mbit_s": 0.44,
+      "reasons": [],
+      "chunks_per_s": 10.3,
+      "cpu_ms_per_chunk": 15.63
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.011,
+      "playable_s": 5.927,
+      "cpu_cores": 2.74,
+      "ram_mb": 869,
+      "ram_peak_mb": 1090,
+      "bots_busy": 0.085,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 4.914,
+      "join_median_s": 0.0864,
+      "tps_age": 19.999,
+      "tps_beat": 19.999,
+      "longest_gap_s": 1.009,
+      "new_chunks": 9965,
+      "chunks_seen": 12265,
+      "entities": 747,
+      "moved": 399,
+      "mbit_s": 31.91,
+      "reasons": [],
+      "chunks_per_s": 332.17,
+      "cpu_ms_per_chunk": 8.25
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.011,
+      "playable_s": 5.977,
+      "cpu_cores": 2.727,
+      "ram_mb": 857,
+      "ram_peak_mb": 1101,
+      "bots_busy": 0.084,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 4.963,
+      "join_median_s": 0.0952,
+      "tps_age": 19.997,
+      "tps_beat": 19.997,
+      "longest_gap_s": 1.015,
+      "new_chunks": 10037,
+      "chunks_seen": 12312,
+      "entities": 766,
+      "moved": 363,
+      "mbit_s": 32.41,
+      "reasons": [],
+      "chunks_per_s": 334.57,
+      "cpu_ms_per_chunk": 8.15
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.01,
+      "playable_s": 5.973,
+      "cpu_cores": 2.731,
+      "ram_mb": 863,
+      "ram_peak_mb": 1104,
+      "bots_busy": 0.083,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 4.96,
+      "join_median_s": 0.0857,
+      "tps_age": 19.988,
+      "tps_beat": 19.988,
+      "longest_gap_s": 1.021,
+      "new_chunks": 10056,
+      "chunks_seen": 12398,
+      "entities": 709,
+      "moved": 349,
+      "mbit_s": 32.14,
+      "reasons": [],
+      "chunks_per_s": 335.2,
+      "cpu_ms_per_chunk": 8.15
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.032,
+      "playable_s": 21.164,
+      "cpu_cores": 0.645,
+      "ram_mb": 380,
+      "ram_peak_mb": 388,
+      "bots_busy": 0.206,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.13,
+      "join_median_s": 0.0325,
+      "tps_age": 19.997,
+      "tps_beat": 19.997,
+      "longest_gap_s": 1.012,
+      "new_chunks": 21,
+      "chunks_seen": 1054,
+      "entities": 317,
+      "moved": 178,
+      "mbit_s": 41.79,
+      "reasons": [],
+      "chunks_per_s": 0.7,
+      "cpu_ms_per_chunk": 921.9
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.012,
+      "playable_s": 21.156,
+      "cpu_cores": 0.647,
+      "ram_mb": 373,
+      "ram_peak_mb": 379,
+      "bots_busy": 0.202,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.141,
+      "join_median_s": 0.0434,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.007,
+      "new_chunks": 29,
+      "chunks_seen": 1058,
+      "entities": 267,
+      "moved": 162,
+      "mbit_s": 42.14,
+      "reasons": [],
+      "chunks_per_s": 0.97,
+      "cpu_ms_per_chunk": 668.97
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.011,
+      "playable_s": 21.194,
+      "cpu_cores": 0.629,
+      "ram_mb": 383,
+      "ram_peak_mb": 390,
+      "bots_busy": 0.196,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 20.18,
+      "join_median_s": 0.04,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.011,
+      "new_chunks": 34,
+      "chunks_seen": 1067,
+      "entities": 266,
+      "moved": 165,
+      "mbit_s": 41.77,
+      "reasons": [],
+      "chunks_per_s": 1.13,
+      "cpu_ms_per_chunk": 555.0
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.149,
+      "playable_s": 2.36,
+      "cpu_cores": 0.592,
+      "ram_mb": 322,
+      "ram_peak_mb": 323,
+      "bots_busy": 0.136,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 1.208,
+      "join_median_s": 0.1359,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.001,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 1735,
+      "moved": 1631,
+      "mbit_s": 5.03,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.011,
+      "playable_s": 2.272,
+      "cpu_cores": 0.568,
+      "ram_mb": 318,
+      "ram_peak_mb": 320,
+      "bots_busy": 0.133,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 1.258,
+      "join_median_s": 0.1348,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.001,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 1756,
+      "moved": 1645,
+      "mbit_s": 5.03,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.3",
+      "ping_s": 1.149,
+      "playable_s": 2.364,
+      "cpu_cores": 0.587,
+      "ram_mb": 322,
+      "ram_peak_mb": 324,
+      "bots_busy": 0.136,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 1.212,
+      "join_median_s": 0.1311,
+      "tps_age": 20.0,
+      "tps_beat": 20.0,
+      "longest_gap_s": 1.001,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 1744,
+      "moved": 1637,
+      "mbit_s": 5.03,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.3",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 1.01,
+      "min": 0.969,
+      "max": 1.132
+     },
+     "playable_s": {
+      "median": 2.22,
+      "min": 2.183,
+      "max": 2.399
+     },
+     "cpu_cores": {
+      "median": 0.161,
+      "min": 0.142,
+      "max": 0.168
+     },
+     "ram_mb": {
+      "median": 290,
+      "min": 286,
+      "max": 293
+     },
+     "ram_peak_mb": {
+      "median": 304,
+      "min": 296,
+      "max": 317
+     },
+     "bots_busy": {
+      "median": 0.002,
+      "min": 0.002,
+      "max": 0.002
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 1.211,
+      "min": 1.207,
+      "max": 1.264
+     },
+     "join_median_s": {
+      "median": 0.1361,
+      "min": 0.1322,
+      "max": 0.145
+     },
+     "tps_age": {
+      "median": 20.0,
+      "min": 20.0,
+      "max": 20.002
+     },
+     "tps_beat": {
+      "median": 20.0,
+      "min": 20.0,
+      "max": 20.002
+     },
+     "longest_gap_s": {
+      "median": 1.0,
+      "min": 1.0,
+      "max": 1.001
+     },
+     "new_chunks": {
+      "median": 103,
+      "min": 99,
+      "max": 114
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 135,
+      "min": 122,
+      "max": 139
+     },
+     "moved": {
+      "median": 52,
+      "min": 48,
+      "max": 58
+     },
+     "mbit_s": {
+      "median": 0.44,
+      "min": 0.42,
+      "max": 0.49
+     },
+     "chunks_per_s": {
+      "median": 10.3,
+      "min": 9.9,
+      "max": 11.4
+     },
+     "cpu_ms_per_chunk": {
+      "median": 14.74,
+      "min": 14.34,
+      "max": 15.63
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 1.011,
+      "min": 1.01,
+      "max": 1.011
+     },
+     "playable_s": {
+      "median": 5.973,
+      "min": 5.927,
+      "max": 5.977
+     },
+     "cpu_cores": {
+      "median": 2.731,
+      "min": 2.727,
+      "max": 2.74
+     },
+     "ram_mb": {
+      "median": 863,
+      "min": 857,
+      "max": 869
+     },
+     "ram_peak_mb": {
+      "median": 1101,
+      "min": 1090,
+      "max": 1104
+     },
+     "bots_busy": {
+      "median": 0.084,
+      "min": 0.083,
+      "max": 0.085
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 4.96,
+      "min": 4.914,
+      "max": 4.963
+     },
+     "join_median_s": {
+      "median": 0.0864,
+      "min": 0.0857,
+      "max": 0.0952
+     },
+     "tps_age": {
+      "median": 19.997,
+      "min": 19.988,
+      "max": 19.999
+     },
+     "tps_beat": {
+      "median": 19.997,
+      "min": 19.988,
+      "max": 19.999
+     },
+     "longest_gap_s": {
+      "median": 1.015,
+      "min": 1.009,
+      "max": 1.021
+     },
+     "new_chunks": {
+      "median": 10037,
+      "min": 9965,
+      "max": 10056
+     },
+     "chunks_seen": {
+      "median": 12312,
+      "min": 12265,
+      "max": 12398
+     },
+     "entities": {
+      "median": 747,
+      "min": 709,
+      "max": 766
+     },
+     "moved": {
+      "median": 363,
+      "min": 349,
+      "max": 399
+     },
+     "mbit_s": {
+      "median": 32.14,
+      "min": 31.91,
+      "max": 32.41
+     },
+     "chunks_per_s": {
+      "median": 334.57,
+      "min": 332.17,
+      "max": 335.2
+     },
+     "cpu_ms_per_chunk": {
+      "median": 8.15,
+      "min": 8.15,
+      "max": 8.25
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 1.012,
+      "min": 1.011,
+      "max": 1.032
+     },
+     "playable_s": {
+      "median": 21.164,
+      "min": 21.156,
+      "max": 21.194
+     },
+     "cpu_cores": {
+      "median": 0.645,
+      "min": 0.629,
+      "max": 0.647
+     },
+     "ram_mb": {
+      "median": 380,
+      "min": 373,
+      "max": 383
+     },
+     "ram_peak_mb": {
+      "median": 388,
+      "min": 379,
+      "max": 390
+     },
+     "bots_busy": {
+      "median": 0.202,
+      "min": 0.196,
+      "max": 0.206
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 20.141,
+      "min": 20.13,
+      "max": 20.18
+     },
+     "join_median_s": {
+      "median": 0.04,
+      "min": 0.0325,
+      "max": 0.0434
+     },
+     "tps_age": {
+      "median": 20.0,
+      "min": 19.997,
+      "max": 20.0
+     },
+     "tps_beat": {
+      "median": 20.0,
+      "min": 19.997,
+      "max": 20.0
+     },
+     "longest_gap_s": {
+      "median": 1.011,
+      "min": 1.007,
+      "max": 1.012
+     },
+     "new_chunks": {
+      "median": 29,
+      "min": 21,
+      "max": 34
+     },
+     "chunks_seen": {
+      "median": 1058,
+      "min": 1054,
+      "max": 1067
+     },
+     "entities": {
+      "median": 267,
+      "min": 266,
+      "max": 317
+     },
+     "moved": {
+      "median": 165,
+      "min": 162,
+      "max": 178
+     },
+     "mbit_s": {
+      "median": 41.79,
+      "min": 41.77,
+      "max": 42.14
+     },
+     "chunks_per_s": {
+      "median": 0.97,
+      "min": 0.7,
+      "max": 1.13
+     },
+     "cpu_ms_per_chunk": {
+      "median": 668.97,
+      "min": 555.0,
+      "max": 921.9
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 1.149,
+      "min": 1.011,
+      "max": 1.149
+     },
+     "playable_s": {
+      "median": 2.36,
+      "min": 2.272,
+      "max": 2.364
+     },
+     "cpu_cores": {
+      "median": 0.587,
+      "min": 0.568,
+      "max": 0.592
+     },
+     "ram_mb": {
+      "median": 322,
+      "min": 318,
+      "max": 322
+     },
+     "ram_peak_mb": {
+      "median": 323,
+      "min": 320,
+      "max": 324
+     },
+     "bots_busy": {
+      "median": 0.136,
+      "min": 0.133,
+      "max": 0.136
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 1.212,
+      "min": 1.208,
+      "max": 1.258
+     },
+     "join_median_s": {
+      "median": 0.1348,
+      "min": 0.1311,
+      "max": 0.1359
+     },
+     "tps_age": {
+      "median": 20.0,
+      "min": 20.0,
+      "max": 20.0
+     },
+     "tps_beat": {
+      "median": 20.0,
+      "min": 20.0,
+      "max": 20.0
+     },
+     "longest_gap_s": {
+      "median": 1.001,
+      "min": 1.001,
+      "max": 1.001
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 1744,
+      "min": 1735,
+      "max": 1756
+     },
+     "moved": {
+      "median": 1637,
+      "min": 1631,
+      "max": 1645
+     },
+     "mbit_s": {
+      "median": 5.03,
+      "min": 5.03,
+      "max": 5.03
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 436,
+    "same": 0.996652
+   }
+  },
+  "vanilla": {
+   "title": "Vanilla",
+   "language": "Java",
+   "home": "https://www.minecraft.net/download/server",
+   "note": "Mojang's own server: the yardstick.",
+   "build": "26.4.1",
+   "channel": null,
+   "runs": {
+    "start": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.703,
+      "playable_s": 18.2,
+      "cpu_cores": 1.402,
+      "ram_mb": 1005,
+      "ram_peak_mb": 1006,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.494,
+      "join_median_s": 2.5654,
+      "tps_age": 20.035,
+      "tps_beat": 20.035,
+      "longest_gap_s": 1.003,
+      "new_chunks": 114,
+      "chunks_seen": 473,
+      "entities": 278,
+      "moved": 187,
+      "mbit_s": 0.71,
+      "reasons": [],
+      "chunks_per_s": 11.4,
+      "cpu_ms_per_chunk": 122.98
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.799,
+      "playable_s": 18.442,
+      "cpu_cores": 1.312,
+      "ram_mb": 1235,
+      "ram_peak_mb": 1242,
+      "bots_busy": 0.003,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.64,
+      "join_median_s": 2.5656,
+      "tps_age": 20.051,
+      "tps_beat": 20.051,
+      "longest_gap_s": 1.002,
+      "new_chunks": 114,
+      "chunks_seen": 473,
+      "entities": 276,
+      "moved": 189,
+      "mbit_s": 0.71,
+      "reasons": [],
+      "chunks_per_s": 11.4,
+      "cpu_ms_per_chunk": 115.09
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.694,
+      "playable_s": 17.955,
+      "cpu_cores": 1.355,
+      "ram_mb": 987,
+      "ram_peak_mb": 988,
+      "bots_busy": 0.002,
+      "seconds": 10.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.257,
+      "join_median_s": 2.4753,
+      "tps_age": 20.053,
+      "tps_beat": 20.053,
+      "longest_gap_s": 1.003,
+      "new_chunks": 117,
+      "chunks_seen": 473,
+      "entities": 283,
+      "moved": 193,
+      "mbit_s": 0.77,
+      "reasons": [],
+      "chunks_per_s": 11.7,
+      "cpu_ms_per_chunk": 115.81
+     }
+    ],
+    "explore": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.58,
+      "playable_s": 23.246,
+      "cpu_cores": 2.717,
+      "ram_mb": 1406,
+      "ram_peak_mb": 1771,
+      "bots_busy": 0.037,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 14.662,
+      "join_median_s": 1.021,
+      "tps_age": 19.909,
+      "tps_beat": 19.909,
+      "longest_gap_s": 1.138,
+      "new_chunks": 1540,
+      "chunks_seen": 2522,
+      "entities": 752,
+      "moved": 457,
+      "mbit_s": 10.33,
+      "reasons": [],
+      "chunks_per_s": 51.33,
+      "cpu_ms_per_chunk": 52.92
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.609,
+      "playable_s": 23.151,
+      "cpu_cores": 2.689,
+      "ram_mb": 1442,
+      "ram_peak_mb": 1465,
+      "bots_busy": 0.035,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 14.537,
+      "join_median_s": 0.8949,
+      "tps_age": 20.007,
+      "tps_beat": 20.007,
+      "longest_gap_s": 1.019,
+      "new_chunks": 1573,
+      "chunks_seen": 2545,
+      "entities": 862,
+      "moved": 465,
+      "mbit_s": 10.6,
+      "reasons": [],
+      "chunks_per_s": 52.43,
+      "cpu_ms_per_chunk": 51.28
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.724,
+      "playable_s": 24.062,
+      "cpu_cores": 2.672,
+      "ram_mb": 1454,
+      "ram_peak_mb": 1872,
+      "bots_busy": 0.035,
+      "seconds": 30.0,
+      "bots": 24,
+      "joined": 24,
+      "ready": 24,
+      "lost": 0,
+      "load_s": 15.335,
+      "join_median_s": 0.854,
+      "tps_age": 20.007,
+      "tps_beat": 20.007,
+      "longest_gap_s": 1.015,
+      "new_chunks": 1587,
+      "chunks_seen": 2566,
+      "entities": 865,
+      "moved": 488,
+      "mbit_s": 10.72,
+      "reasons": [],
+      "chunks_per_s": 52.9,
+      "cpu_ms_per_chunk": 50.51
+     }
+    ],
+    "crowd": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.715,
+      "playable_s": 40.081,
+      "cpu_cores": 2.502,
+      "ram_mb": 1792,
+      "ram_peak_mb": 1792,
+      "bots_busy": 0.347,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 31.362,
+      "join_median_s": 0.7797,
+      "tps_age": 19.68,
+      "tps_beat": 19.68,
+      "longest_gap_s": 1.321,
+      "new_chunks": 165,
+      "chunks_seen": 1025,
+      "entities": 641,
+      "moved": 393,
+      "mbit_s": 80.18,
+      "reasons": [],
+      "chunks_per_s": 5.5,
+      "cpu_ms_per_chunk": 454.79
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.354,
+      "playable_s": 36.467,
+      "cpu_cores": 2.489,
+      "ram_mb": 1710,
+      "ram_peak_mb": 1712,
+      "bots_busy": 0.337,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 28.11,
+      "join_median_s": 0.9264,
+      "tps_age": 20.631,
+      "tps_beat": 20.631,
+      "longest_gap_s": 1.412,
+      "new_chunks": 203,
+      "chunks_seen": 1020,
+      "entities": 650,
+      "moved": 425,
+      "mbit_s": 79.59,
+      "reasons": [],
+      "chunks_per_s": 6.77,
+      "cpu_ms_per_chunk": 367.88
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.922,
+      "playable_s": 36.285,
+      "cpu_cores": 2.565,
+      "ram_mb": 1662,
+      "ram_peak_mb": 1663,
+      "bots_busy": 0.348,
+      "seconds": 30.0,
+      "bots": 100,
+      "joined": 100,
+      "ready": 100,
+      "lost": 0,
+      "load_s": 27.361,
+      "join_median_s": 0.6167,
+      "tps_age": 20.747,
+      "tps_beat": 20.747,
+      "longest_gap_s": 1.669,
+      "new_chunks": 227,
+      "chunks_seen": 1005,
+      "entities": 668,
+      "moved": 482,
+      "mbit_s": 81.95,
+      "reasons": [],
+      "chunks_per_s": 7.57,
+      "cpu_ms_per_chunk": 338.99
+     }
+    ],
+    "mobs": [
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.683,
+      "playable_s": 18.433,
+      "cpu_cores": 1.194,
+      "ram_mb": 1215,
+      "ram_peak_mb": 1216,
+      "bots_busy": 0.006,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.747,
+      "join_median_s": 2.5708,
+      "tps_age": 17.566,
+      "tps_beat": 17.566,
+      "longest_gap_s": 1.181,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2277,
+      "moved": 2167,
+      "mbit_s": 6.13,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.517,
+      "playable_s": 17.776,
+      "cpu_cores": 1.239,
+      "ram_mb": 1041,
+      "ram_peak_mb": 1041,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.257,
+      "join_median_s": 2.3794,
+      "tps_age": 17.424,
+      "tps_beat": 17.424,
+      "longest_gap_s": 1.189,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2265,
+      "moved": 2159,
+      "mbit_s": 6.08,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     },
+     {
+      "minecraft": "26.4.1",
+      "ping_s": 8.481,
+      "playable_s": 17.621,
+      "cpu_cores": 1.251,
+      "ram_mb": 1057,
+      "ram_peak_mb": 1058,
+      "bots_busy": 0.005,
+      "seconds": 30.0,
+      "bots": 1,
+      "joined": 1,
+      "ready": 1,
+      "lost": 0,
+      "load_s": 9.136,
+      "join_median_s": 2.4761,
+      "tps_age": 17.842,
+      "tps_beat": 17.842,
+      "longest_gap_s": 1.197,
+      "new_chunks": 0,
+      "chunks_seen": 473,
+      "entities": 2296,
+      "moved": 2177,
+      "mbit_s": 6.27,
+      "reasons": [],
+      "chunks_per_s": 0.0
+     }
+    ]
+   },
+   "minecraft": "26.4.1",
+   "results": {
+    "start": {
+     "ping_s": {
+      "median": 8.703,
+      "min": 8.694,
+      "max": 8.799
+     },
+     "playable_s": {
+      "median": 18.2,
+      "min": 17.955,
+      "max": 18.442
+     },
+     "cpu_cores": {
+      "median": 1.355,
+      "min": 1.312,
+      "max": 1.402
+     },
+     "ram_mb": {
+      "median": 1005,
+      "min": 987,
+      "max": 1235
+     },
+     "ram_peak_mb": {
+      "median": 1006,
+      "min": 988,
+      "max": 1242
+     },
+     "bots_busy": {
+      "median": 0.002,
+      "min": 0.002,
+      "max": 0.003
+     },
+     "seconds": {
+      "median": 10.0,
+      "min": 10.0,
+      "max": 10.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 9.494,
+      "min": 9.257,
+      "max": 9.64
+     },
+     "join_median_s": {
+      "median": 2.5654,
+      "min": 2.4753,
+      "max": 2.5656
+     },
+     "tps_age": {
+      "median": 20.051,
+      "min": 20.035,
+      "max": 20.053
+     },
+     "tps_beat": {
+      "median": 20.051,
+      "min": 20.035,
+      "max": 20.053
+     },
+     "longest_gap_s": {
+      "median": 1.003,
+      "min": 1.002,
+      "max": 1.003
+     },
+     "new_chunks": {
+      "median": 114,
+      "min": 114,
+      "max": 117
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 278,
+      "min": 276,
+      "max": 283
+     },
+     "moved": {
+      "median": 189,
+      "min": 187,
+      "max": 193
+     },
+     "mbit_s": {
+      "median": 0.71,
+      "min": 0.71,
+      "max": 0.77
+     },
+     "chunks_per_s": {
+      "median": 11.4,
+      "min": 11.4,
+      "max": 11.7
+     },
+     "cpu_ms_per_chunk": {
+      "median": 115.81,
+      "min": 115.09,
+      "max": 122.98
+     }
+    },
+    "explore": {
+     "ping_s": {
+      "median": 8.609,
+      "min": 8.58,
+      "max": 8.724
+     },
+     "playable_s": {
+      "median": 23.246,
+      "min": 23.151,
+      "max": 24.062
+     },
+     "cpu_cores": {
+      "median": 2.689,
+      "min": 2.672,
+      "max": 2.717
+     },
+     "ram_mb": {
+      "median": 1442,
+      "min": 1406,
+      "max": 1454
+     },
+     "ram_peak_mb": {
+      "median": 1771,
+      "min": 1465,
+      "max": 1872
+     },
+     "bots_busy": {
+      "median": 0.035,
+      "min": 0.035,
+      "max": 0.037
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "joined": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "ready": {
+      "median": 24,
+      "min": 24,
+      "max": 24
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 14.662,
+      "min": 14.537,
+      "max": 15.335
+     },
+     "join_median_s": {
+      "median": 0.8949,
+      "min": 0.854,
+      "max": 1.021
+     },
+     "tps_age": {
+      "median": 20.007,
+      "min": 19.909,
+      "max": 20.007
+     },
+     "tps_beat": {
+      "median": 20.007,
+      "min": 19.909,
+      "max": 20.007
+     },
+     "longest_gap_s": {
+      "median": 1.019,
+      "min": 1.015,
+      "max": 1.138
+     },
+     "new_chunks": {
+      "median": 1573,
+      "min": 1540,
+      "max": 1587
+     },
+     "chunks_seen": {
+      "median": 2545,
+      "min": 2522,
+      "max": 2566
+     },
+     "entities": {
+      "median": 862,
+      "min": 752,
+      "max": 865
+     },
+     "moved": {
+      "median": 465,
+      "min": 457,
+      "max": 488
+     },
+     "mbit_s": {
+      "median": 10.6,
+      "min": 10.33,
+      "max": 10.72
+     },
+     "chunks_per_s": {
+      "median": 52.43,
+      "min": 51.33,
+      "max": 52.9
+     },
+     "cpu_ms_per_chunk": {
+      "median": 51.28,
+      "min": 50.51,
+      "max": 52.92
+     }
+    },
+    "crowd": {
+     "ping_s": {
+      "median": 8.715,
+      "min": 8.354,
+      "max": 8.922
+     },
+     "playable_s": {
+      "median": 36.467,
+      "min": 36.285,
+      "max": 40.081
+     },
+     "cpu_cores": {
+      "median": 2.502,
+      "min": 2.489,
+      "max": 2.565
+     },
+     "ram_mb": {
+      "median": 1710,
+      "min": 1662,
+      "max": 1792
+     },
+     "ram_peak_mb": {
+      "median": 1712,
+      "min": 1663,
+      "max": 1792
+     },
+     "bots_busy": {
+      "median": 0.347,
+      "min": 0.337,
+      "max": 0.348
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "joined": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "ready": {
+      "median": 100,
+      "min": 100,
+      "max": 100
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 28.11,
+      "min": 27.361,
+      "max": 31.362
+     },
+     "join_median_s": {
+      "median": 0.7797,
+      "min": 0.6167,
+      "max": 0.9264
+     },
+     "tps_age": {
+      "median": 20.631,
+      "min": 19.68,
+      "max": 20.747
+     },
+     "tps_beat": {
+      "median": 20.631,
+      "min": 19.68,
+      "max": 20.747
+     },
+     "longest_gap_s": {
+      "median": 1.412,
+      "min": 1.321,
+      "max": 1.669
+     },
+     "new_chunks": {
+      "median": 203,
+      "min": 165,
+      "max": 227
+     },
+     "chunks_seen": {
+      "median": 1020,
+      "min": 1005,
+      "max": 1025
+     },
+     "entities": {
+      "median": 650,
+      "min": 641,
+      "max": 668
+     },
+     "moved": {
+      "median": 425,
+      "min": 393,
+      "max": 482
+     },
+     "mbit_s": {
+      "median": 80.18,
+      "min": 79.59,
+      "max": 81.95
+     },
+     "chunks_per_s": {
+      "median": 6.77,
+      "min": 5.5,
+      "max": 7.57
+     },
+     "cpu_ms_per_chunk": {
+      "median": 367.88,
+      "min": 338.99,
+      "max": 454.79
+     }
+    },
+    "mobs": {
+     "ping_s": {
+      "median": 8.517,
+      "min": 8.481,
+      "max": 8.683
+     },
+     "playable_s": {
+      "median": 17.776,
+      "min": 17.621,
+      "max": 18.433
+     },
+     "cpu_cores": {
+      "median": 1.239,
+      "min": 1.194,
+      "max": 1.251
+     },
+     "ram_mb": {
+      "median": 1057,
+      "min": 1041,
+      "max": 1215
+     },
+     "ram_peak_mb": {
+      "median": 1058,
+      "min": 1041,
+      "max": 1216
+     },
+     "bots_busy": {
+      "median": 0.005,
+      "min": 0.005,
+      "max": 0.006
+     },
+     "seconds": {
+      "median": 30.0,
+      "min": 30.0,
+      "max": 30.0
+     },
+     "bots": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "joined": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "ready": {
+      "median": 1,
+      "min": 1,
+      "max": 1
+     },
+     "lost": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "load_s": {
+      "median": 9.257,
+      "min": 9.136,
+      "max": 9.747
+     },
+     "join_median_s": {
+      "median": 2.4761,
+      "min": 2.3794,
+      "max": 2.5708
+     },
+     "tps_age": {
+      "median": 17.566,
+      "min": 17.424,
+      "max": 17.842
+     },
+     "tps_beat": {
+      "median": 17.566,
+      "min": 17.424,
+      "max": 17.842
+     },
+     "longest_gap_s": {
+      "median": 1.189,
+      "min": 1.181,
+      "max": 1.197
+     },
+     "new_chunks": {
+      "median": 0,
+      "min": 0,
+      "max": 0
+     },
+     "chunks_seen": {
+      "median": 473,
+      "min": 473,
+      "max": 473
+     },
+     "entities": {
+      "median": 2277,
+      "min": 2265,
+      "max": 2296
+     },
+     "moved": {
+      "median": 2167,
+      "min": 2159,
+      "max": 2177
+     },
+     "mbit_s": {
+      "median": 6.13,
+      "min": 6.08,
+      "max": 6.27
+     },
+     "chunks_per_s": {
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "world": {
+    "chunks": 450,
+    "same": 0.996311
+   }
+  }
+ }
+}

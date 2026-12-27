@@ -12,6 +12,7 @@ permissions:
 concurrency: site
 jobs:
   site:
+    if: ${{ !github.event.repository.private }} # private repositories get too small a machine
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -15,6 +15,8 @@ someone, open an issue.
 - **Its own default settings**, as you would get them. Only these are changed, for all of them: the world's seed, a
   view and simulation distance of 10, creative mode, easy difficulty, 200 player slots, flying allowed, no account
   check (the players are bots) and the network port. Limits that stop many players joining from one address are off.
+  Defaults can hold a server back: Paper makes new land with one thread on 3 cores. In a test with
+  `worker-threads: 3` it made 78 chunks a second instead of 47.
 - **Java servers get 4 GB of heap** (`-Xmx4G`) and no other flags. A bigger heap uses more RAM and may run smoother.
 - **A fresh world every time**, from the same seed.
 - **Several rounds.** Every other round runs in the opposite order. The site shows the middle round, and the file

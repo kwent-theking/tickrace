@@ -87,6 +87,7 @@ class VanillaServer(JavaServer):
 
 class PaperServer(JavaServer):
     name, title, home = "paper", "Paper", "https://papermc.io"
+    note = "Makes new land with few threads unless you change worker-threads: on 3 cores it uses one."
 
     def latest(self):
         api = f"https://fill.papermc.io/v3/projects/{self.name}"
@@ -125,11 +126,13 @@ class PaperServer(JavaServer):
 
 class FoliaServer(PaperServer):
     name, title, home = "folia", "Folia", "https://papermc.io/software/folia"
-    note = "Splits the world into regions that tick on their own. Made for big servers whose players are spread out."
+    note = ("Splits the world into regions that tick on their own: made for big servers whose players are spread out. "
+            "Few threads for new land, like Paper.")
 
 
 class PurpurServer(PaperServer):
     name, title, home = "purpur", "Purpur", "https://purpurmc.org"
+    note = "Made from Paper: few threads for new land, too."
 
     def latest(self):
         api = "https://api.purpurmc.org/v2/purpur"

@@ -14,6 +14,7 @@ permissions:
 concurrency: race
 jobs:
   look:
+    if: ${{ !github.event.repository.private }} # private repositories get too small a machine
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:

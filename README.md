@@ -10,7 +10,24 @@ and vanilla, runs the same race with each of them on your machine, and writes do
   whether the mobs really move.
 - **Always the newest:** when a server publishes a new build, everyone races again and the site updates itself.
 
-RESULTS
+## Results of 27 December 2026
+
+Three rounds on a cloud machine with 4 cores (3 for the server), Java servers with 4 GB of heap. The middle round:
+
+| Server | Start to play | New chunks a second | CPU cores for 100 players | TPS with 2,000 mobs | CPU cores for them | RAM, one player | Same world as vanilla |
+|---|---|---|---|---|---|---|---|
+| SteelMC | 2.2 s | 335 | 0.65 | 20.0 | 0.59 | 290 MB | 99.7 % |
+| Pumpkin | 3.9 s | 143 | 1.07 | 20.0 | 0.71 | 215 MB | 91.5 % |
+| Horizon | 4.6 s | 244 | 0.41 | 20.0 | 0.47 | 383 MB | 99.5 % |
+| Vanilla | 18.2 s | 52 | 2.50 | 17.6 | 1.24 | 1005 MB | 99.6 % |
+| Paper | 19.2 s | 47 | 1.78 | 20.0 | 0.90 | 1142 MB | 99.5 % |
+| Purpur | 19.8 s | 46 | 1.62 | 20.0 | 0.97 | 1190 MB | 99.5 % |
+| Folia | 20.9 s | 42 | 0.96 | 20.0 | 0.96 | 1089 MB | 99.7 % |
+| Fabric + mods | 21.5 s | 47 | 2.11 | 20.0 | 0.99 | 1048 MB | 99.5 % |
+
+Two starts of vanilla itself agree on 99.6 % of the blocks, so anything near that is as good as it gets. Pumpkin and
+SteelMC are still being written: SteelMC spawned the 1,600 animals but not the 400 zombies. Paper, Purpur and Folia make
+new land with one thread on 3 cores by default. In a test with `worker-threads: 3`, Paper made 78 chunks a second. Also, SteelMC and Folia run Minecraft 26.3, the others 26.4.1.
 
 ## Race them yourself
 
