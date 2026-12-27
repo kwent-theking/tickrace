@@ -9,6 +9,7 @@ game's files are in here: they come from your own copy of Minecraft.
    `alltapes.sh` does all of them (about 25 minutes, nothing else may run).
 3. `tools/mkreplay.py` turns a recording into a replay the client opens; `shoot.sh` films it with a camera path
    from `cams2.py`.
-4. `video.html` draws the film: footage, live numbers, results. `film.js` writes the file, `wind.py` the sound.
+4. `filmall2.sh` films every scene, `split.sh` turns films into pictures, `data.py` collects the numbers.
+5. `video.html` draws the film: footage, live numbers, results. `film.js` writes the file, `wind.py` the sound.
 
 Paths in the scripts are those of the machine it was made on (/home/user/w).
