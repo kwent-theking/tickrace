@@ -1,5 +1,8 @@
 """python3 -m unittest discover tests"""
 
+import argparse
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -23,15 +26,27 @@ class Settings(unittest.TestCase):
 
 class Builds(unittest.TestCase):
     def test_a_replaced_pumpkin_nightly_counts_as_a_new_build(self):
-        def build(commit, day):
+        def latest(uploaded):
             release = {"tag_name": "nightly", "target_commitish": "master", "published_at": "2026-03-25T00:00:00Z",
                        "assets": [{"name": "pumpkin-X64-v3-Linux", "browser_download_url": "u", "digest": "sha256:1",
-                                   "updated_at": day + "T01:00:00Z"}]}
-            answers = {"releases/tags/nightly": release, "commits/nightly": {"sha": commit}}
-            with mock.patch.object(servers, "get_json", lambda url: answers[url.split("/Pumpkin/")[1]]):
+                                   "updated_at": uploaded}]}
+            with mock.patch.object(servers, "get_json", return_value=release):
                 return servers.PumpkinServer("work", None, "4G").latest()["build"]
-        self.assertEqual(build("7e06dabc26ee", "2026-12-26"), "nightly 7e06dab 2026-12-26")
-        self.assertNotEqual(build("7e06dabc26ee", "2026-12-26"), build("3b66305cba10", "2026-12-27"))
+        self.assertEqual(latest("2026-12-27T04:10:36Z"), "nightly 2026-12-27 04:10")
+        self.assertNotEqual(latest("2026-12-27T04:10:36Z"), latest("2026-12-27T15:30:00Z"))
+
+    def test_only_a_new_build_starts_a_race(self):
+        def code(now):
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(cli, "newest", return_value={"a": now}), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                last = Path(d) / "latest.json"
+                last.write_text(json.dumps({"servers": {"a": {"build": "1"}}}))
+                with self.assertRaises(SystemExit) as end:
+                    cli.check(argparse.Namespace(last=str(last), work=d))
+            return end.exception.code
+        self.assertEqual(code({"build": "2"}), 0)
+        self.assertEqual(code({"build": "1"}), 3)
+        self.assertEqual(code({"error": "HTTPError"}), 3)
 
 
 class Results(unittest.TestCase):

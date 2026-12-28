@@ -284,8 +284,8 @@ class PumpkinServer(Server):
     def latest(self):
         _, file = github_release("Pumpkin-MC/Pumpkin", "tags/nightly", r"^pumpkin-X64-v3-Linux$")
         # The nightly is one release whose files are replaced: its own date and branch stay the same for months.
-        commit = get_json("https://api.github.com/repos/Pumpkin-MC/Pumpkin/commits/nightly")["sha"]
-        return {"build": f"nightly {commit[:7]} {file['updated'][:10]}", **file}
+        # So the build is named by when its file came, to the minute: there can be two in a day.
+        return {"build": f"nightly {file['updated'][:16].replace('T', ' ')}", **file}
 
     def install(self, build):
         name = re.sub(r"\W+", "_", build["build"])
