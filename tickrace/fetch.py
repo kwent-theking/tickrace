@@ -10,6 +10,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 import urllib.request
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -27,8 +28,14 @@ def request(url):
 
 
 def get_json(url):
-    with request(url) as r:
-        return json.load(r)
+    for attempt in range(3):
+        try:
+            with request(url) as r:
+                return json.load(r)
+        except OSError as e:
+            if attempt == 2 or getattr(e, "code", 500) < 500:  # a 404 stays a 404
+                raise
+            time.sleep(5)
 
 
 def download(url, path, **digest):

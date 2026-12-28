@@ -42,6 +42,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fff
 pre{overflow-x:auto;background:#000;border:2px solid #a0a0a0;padding:16px;margin:0;font-size:14px;line-height:1.6}
 code{overflow-wrap:anywhere}
 .small{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:20px}.small svg{width:100%;height:70px;display:block;overflow:visible}
+video{display:block;width:100%;height:auto;background:#000;border:2px solid #000}
 footer p{max-width:80ch;color:var(--mute);text-shadow:1px 1px 0 #000}
 .go i{animation:go var(--t) linear both}.go span{animation:show .15s var(--t) both}
 @keyframes go{from{transform:scaleX(0)}}@keyframes show{from{opacity:0}}
@@ -57,6 +58,9 @@ footer p{max-width:80ch;color:var(--mute);text-shadow:1px 1px 0 #000}
 <div class="track" id="start" role="img" aria-label="How long each server takes until you can play"></div>
 <button id="again" type="button">Replay the start</button>
 </div></header>
+<section class="band event" id="film" hidden><div class="in"><h2>Watch the race</h2>
+<p class="mute" id="filmnote"></p>
+<video controls playsinline preload="none" poster="tickrace.jpg" width="1920" height="1080"><source src="tickrace.mp4" type="video/mp4"></video></div></section>
 <main id="main"></main>
 <section class="band event" id="world"><div class="in"><h2>Fast, or unfinished?</h2>
 <p>A server that leaves parts of the game out has less to do. So the race also looks at what the players got: is it the world that vanilla makes from the same seed, and do the mobs really move?</p>
@@ -129,6 +133,10 @@ function draw(d,history){
    return `<div><b>${esc(s.title)}</b> <span class="mute">${n(p.at(-1)[1],dec)}</span><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0 66H200" stroke="var(--line)" vector-effect="non-scaling-stroke"/><polyline points="${p.map(q=>q[0].toFixed(1)+","+y(q[1]).toFixed(1)).join(" ")}" fill="none" stroke="var(--bar)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>`}).join("")};
  $("metric").onchange=lines;lines();
 }
+// the film is made after the race, so it can be missing or one race older
+fetch("tickrace.json").then(r=>r.ok?r.json():null).then(f=>{if(!f)return;
+ $("filmnote").textContent=`Every server of the race of ${new Date(f.date).toLocaleDateString("en",{day:"numeric",month:"long",year:"numeric"})}, recorded and filmed in the game. A new film is made after every race.`;
+ $("film").hidden=false}).catch(()=>{});
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
 Promise.all([window.RACE??get("latest.json"),window.RACE?null:get("history.json").catch(()=>null)]).then(([d,h])=>draw(d,h)).catch(()=>{$("lead").textContent="The results could not be loaded. Please reload the page."});
 }

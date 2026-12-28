@@ -8,7 +8,8 @@ and vanilla, runs the same race with each of them on your machine, and writes do
   server's own reports.
 - **Fast, or unfinished?** The race also checks whether the world is the one vanilla makes, block by block, and
   whether the mobs really move.
-- **Always the newest:** when a server publishes a new build, everyone races again and the site updates itself.
+- **Always the newest:** every day everyone races again, each with its newest build. Then the race is filmed in the game,
+  and [the site](https://kwent-theking.github.io/tickrace/) updates itself.
 
 ## Results of 27 December 2026
 

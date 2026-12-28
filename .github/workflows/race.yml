@@ -1,9 +1,12 @@
-# Looks for new builds every day. When a server has one, all of them race again on one machine, and the results
-# and the site are updated. Started by hand it always races.
+# Every day all servers race on one machine, each with its newest build. Then the race is filmed, and the results, the
+# film and the site are updated. Started by hand it always races; on another branch than main nothing is published.
 name: race
 on:
   schedule:
+    # GitHub may start these late or not at all. The later ones do nothing when there was a race already.
     - cron: "17 3 * * *"
+    - cron: "43 7 * * *"
+    - cron: "11 13 * * *"
   workflow_dispatch:
     inputs:
       rounds:
@@ -11,7 +14,7 @@ on:
         default: "3"
 permissions:
   contents: read
-concurrency: race
+concurrency: race-${{ github.ref }}
 jobs:
   look:
     if: ${{ !github.event.repository.private }} # private repositories get too small a machine
@@ -21,11 +24,11 @@ jobs:
       go: ${{ steps.look.outputs.go }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }} # as it is now: this run may have waited for another race
       - id: look
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          if python3 -m tickrace check || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || python3 -m tickrace due; then
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
   race:
@@ -37,6 +40,7 @@ jobs:
       # The servers are other people's programs, so this job can write nowhere.
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.ref_name }}
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
@@ -58,8 +62,31 @@ jobs:
         with:
           name: results
           path: results
+      # The film needs the servers that raced, so it is made here. A race counts without it, too.
+      - name: Get what filming needs
+        id: tools
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg xvfb mesa-vulkan-drivers libxkbcommon-x11-0 > /dev/null
+          npm install --no-save --no-package-lock --silent playwright-core@1.56.1
+          df -h .
+      - name: Film
+        id: film
+        if: steps.tools.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 150
+        env:
+          CHROME: /usr/bin/google-chrome
+        run: python3 video/make.py
+      - uses: actions/upload-artifact@v4
+        if: steps.film.outcome == 'success'
+        with:
+          name: film
+          path: work/film
   keep:
     needs: race
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

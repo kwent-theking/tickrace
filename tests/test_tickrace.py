@@ -2,6 +2,7 @@
 
 import argparse
 import contextlib
+import datetime
 import io
 import json
 import tempfile
@@ -47,6 +48,20 @@ class Builds(unittest.TestCase):
         self.assertEqual(code({"build": "2"}), 0)
         self.assertEqual(code({"build": "1"}), 3)
         self.assertEqual(code({"error": "HTTPError"}), 3)
+
+
+class Daily(unittest.TestCase):
+    def test_a_race_is_due_when_the_last_one_is_old_enough(self):
+        def code(hours_ago):
+            with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+                last = Path(d) / "latest.json"
+                began = datetime.datetime.now(datetime.UTC) - datetime.timedelta(hours=hours_ago)
+                last.write_text(json.dumps({"date": began.isoformat(timespec="seconds")}))
+                with self.assertRaises(SystemExit) as end:
+                    cli.due(argparse.Namespace(last=str(last), hours=16))
+            return end.exception.code
+        self.assertEqual(code(24), 0)
+        self.assertEqual(code(10), 3)
 
 
 class Results(unittest.TestCase):
