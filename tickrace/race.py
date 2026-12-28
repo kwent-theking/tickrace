@@ -175,11 +175,12 @@ class Running:
 class Bots:
     """The players: one `race-bots play`, driven over its stdin and stdout."""
 
-    def __init__(self, exe, server, protocol, ids, event, dump=None):
+    def __init__(self, exe, server, protocol, ids, event, dump=None, extra=()):
         command = [exe, "play", "--port", server.port, "--protocol", protocol, "--ids", ids, "--bots", event["bots"],
                    "--move", event["move"], "--warmup", event["warmup"], "--seconds", event["seconds"]]
         if dump:
             command += ["--dump", dump]
+        command += extra
         mine = cores()[1]
         self.process = subprocess.Popen(
             list(map(str, command)), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,

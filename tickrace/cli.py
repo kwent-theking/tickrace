@@ -120,6 +120,7 @@ def run(args):
         except Exception as e:
             entry["failed"] = f"could not be fetched: {type(e).__name__}: {e}"[:300]
             print(f"  {kind.title}: {entry['failed']}", flush=True)
+    save(work / "installed.json", {name: str(path) for name, (_, path) in ready.items()})  # for video/make.py
 
     out = Path(args.out)
 
@@ -225,6 +226,14 @@ def check(args):
     sys.exit(0 if fresh else 3)
 
 
+def due(args):
+    """Is it time for the daily race? Exit code 0: yes. The limit is below a day, because GitHub starts late at times."""
+    last = datetime.datetime.fromisoformat(json.loads(Path(args.last).read_text())["date"])
+    hours = (datetime.datetime.now(datetime.UTC) - last).total_seconds() / 3600
+    print(f"The last race was {hours:.1f} hours ago.")
+    sys.exit(0 if hours >= args.hours else 3)
+
+
 def main():
     p = argparse.ArgumentParser(prog="tickrace", description="The same race for every Minecraft server.")
     sub = p.add_subparsers(dest="command", required=True)
@@ -244,5 +253,9 @@ def main():
     c.add_argument("--last", default="results/latest.json")
     c.add_argument("--work", default="work")
     c.set_defaults(go=check)
+    d = sub.add_parser("due", help="is it time for the daily race?")
+    d.add_argument("--last", default="results/latest.json")
+    d.add_argument("--hours", type=float, default=16, help="how old the last race must be (default 16)")
+    d.set_defaults(go=due)
     args = p.parse_args()
     args.go(args)
