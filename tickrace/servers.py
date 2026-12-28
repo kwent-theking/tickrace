@@ -254,7 +254,8 @@ def github_release(repository, which, wanted):
     if not asset:
         raise RuntimeError(f"{repository} {release['tag_name']} has no file like {wanted}")
     digest = (asset.get("digest") or "").removeprefix("sha256:")
-    return release, {"url": asset["browser_download_url"], "file": asset["name"], "sha256": digest or None}
+    return release, {"url": asset["browser_download_url"], "file": asset["name"], "sha256": digest or None,
+                     "updated": asset["updated_at"]}
 
 
 def executable(path):
@@ -281,8 +282,10 @@ class PumpkinServer(Server):
     note = "Still being written: parts of the game are missing, and what is missing costs no time."
 
     def latest(self):
-        release, file = github_release("Pumpkin-MC/Pumpkin", "tags/nightly", r"^pumpkin-X64-v3-Linux$")
-        return {"build": f"nightly {release['target_commitish'][:7]} {release['published_at'][:10]}", **file}
+        _, file = github_release("Pumpkin-MC/Pumpkin", "tags/nightly", r"^pumpkin-X64-v3-Linux$")
+        # The nightly is one release whose files are replaced: its own date and branch stay the same for months.
+        commit = get_json("https://api.github.com/repos/Pumpkin-MC/Pumpkin/commits/nightly")["sha"]
+        return {"build": f"nightly {commit[:7]} {file['updated'][:10]}", **file}
 
     def install(self, build):
         name = re.sub(r"\W+", "_", build["build"])

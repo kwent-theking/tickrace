@@ -4,8 +4,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from tickrace import cli, race
+from tickrace import cli, race, servers
 from tickrace.servers import set_toml
 
 
@@ -18,6 +19,19 @@ class Settings(unittest.TestCase):
     def test_missing_keys_and_sections_are_added(self):
         self.assertEqual(set_toml("[a]\nx = 1\n", "a", "y", 2), "[a]\ny = 2\nx = 1\n")
         self.assertEqual(set_toml("x = 1\n", "a.b", "y", 2), "x = 1\n\n[a.b]\ny = 2\n")
+
+
+class Builds(unittest.TestCase):
+    def test_a_replaced_pumpkin_nightly_counts_as_a_new_build(self):
+        def build(commit, day):
+            release = {"tag_name": "nightly", "target_commitish": "master", "published_at": "2026-03-25T00:00:00Z",
+                       "assets": [{"name": "pumpkin-X64-v3-Linux", "browser_download_url": "u", "digest": "sha256:1",
+                                   "updated_at": day + "T01:00:00Z"}]}
+            answers = {"releases/tags/nightly": release, "commits/nightly": {"sha": commit}}
+            with mock.patch.object(servers, "get_json", lambda url: answers[url.split("/Pumpkin/")[1]]):
+                return servers.PumpkinServer("work", None, "4G").latest()["build"]
+        self.assertEqual(build("7e06dabc26ee", "2026-12-26"), "nightly 7e06dab 2026-12-26")
+        self.assertNotEqual(build("7e06dabc26ee", "2026-12-26"), build("3b66305cba10", "2026-12-27"))
 
 
 class Results(unittest.TestCase):
