@@ -25,8 +25,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Forks can have a main branch, too: only films made here.
           run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=film&per_page=100" --jq \
-            '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")][0].workflow_run.id // ""')
+            '[.artifacts[] | select(.expired == false) | select(.workflow_run | .head_branch == "main"
+              and .head_repository_id == .repository_id)][0].workflow_run.id // ""')
           if [ -n "$run" ]; then
             gh run download "$run" --name film --dir film
             cp film/tickrace.mp4 film/tickrace.jpg film/tickrace.json site/
