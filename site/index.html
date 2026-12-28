@@ -66,7 +66,7 @@ footer p{max-width:80ch;color:var(--mute);text-shadow:1px 1px 0 #000}
 <p>A server that leaves parts of the game out has less to do. So the race also looks at what the players got: is it the world that vanilla makes from the same seed, and do the mobs really move?</p>
 <div class="wide" id="truth"></div><p class="mute" id="truthnote"></p></div></section>
 <section class="band event" id="history"><div class="in"><h2>Race by race</h2>
-<p>When a server publishes a new build, all of them race again. The machines differ a little from race to race, so look at the direction, not at small steps.</p>
+<p>All of them race again every day, each with its newest build. GitHub picks another machine each time, and some are much slower than others. So compare the servers within one race. A jump from one race to the next can be the machine.</p>
 <div><label for="metric" class="mute">Show </label><select id="metric"></select></div><div class="small" id="lines"></div></div></section>
 <section class="band event" id="self"><div class="in cols">
 <div class="in" style="margin:0"><h2>Run it yourself</h2><p>Don't believe this page: repeat the race. One command downloads the servers, races them and writes the same file this page reads. It needs Linux, Python 3.11, Java 25, Rust and 4 CPU cores.</p>
@@ -88,11 +88,12 @@ for(const [name,shades,dim] of [["dirt",["#866043","#79553a","#6a4a32","#593d29"
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
 const n=(v,d=0)=>Number(v).toLocaleString("en",{minimumFractionDigits:d,maximumFractionDigits:d});
 const mid=(s,e,k)=>s.results?.[e]?.[k]?.median;
-const tps=(s,e)=>n(Math.min(20,mid(s,e,"tps_beat")),1); // after a slow moment a server may run faster than 20 to catch up
+const tps=(s,e)=>mid(s,e,"tps_beat")<1?"under 1":n(Math.min(20,mid(s,e,"tps_beat")),1); // after a slow moment a server may run faster than 20 to catch up
 const why=(s,e)=>s.failed||s.runs?.[e]?.find(r=>r.failed)?.failed||"no result";
 const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
 // a server that can't make some kind of mob has fewer of them to move
 const fewer=s=>{const c=mid(s,"mobs","entities");return c<MOBS?`, only ${n(c)} mobs`:""};
+const broke=(s,e)=>{const r=s.runs?.[e]??[],f=r.filter(x=>x.failed);return f.length?`<br>${f.length} of ${r.length} rounds failed`:""};
 let MOBS=0;
 const EVENTS=[
  {id:"explore",name:"New land",key:"chunks_per_s",best:"high",what:"24 players fly outwards and the server has to make the world in front of them. More new chunks a second means a longer, smoother flight.",
@@ -118,7 +119,7 @@ function draw(d,history){
   return `<section class="band event" id="${e.id}"><div class="in"><h2>${e.name}</h2>${ok.length?`<p class="find">${esc(e.find(ok[0],ok.at(-1),ok))}</p>`:""}<p class="mute">${e.what}</p><div class="rows">`+rows.map(s=>{
    if(s.v===undefined)return `<div class="row"><b>${esc(s.title)}</b><div class="no">Did not finish: ${esc(why(s,e.id))}</div></div>`;
    const r=s.results[e.id][e.key];
-   return `<div class="row" title="${esc(`${s.title}: rounds from ${e.show(r.min)} to ${e.show(r.max)}`)}"><b>${esc(s.title)}</b><div class="run" style="--w:${s.v/most*100}%"><i class="blocks"></i><span>${e.show(s.v)}</span></div><small>${esc(e.more(s))}</small></div>`}).join("")+"</div></div></section>"}).join("");
+   return `<div class="row" title="${esc(`${s.title}: rounds from ${e.show(r.min)} to ${e.show(r.max)}${s.runs?.[e.id]?.some(x=>x.failed)?`; failed: ${why(s,e.id)}`:""}`)}"><b>${esc(s.title)}</b><div class="run" style="--w:${s.v/most*100}%"><i class="blocks"></i><span>${e.show(s.v)}</span></div><small>${esc(e.more(s))+broke(s,e.id)}</small></div>`}).join("")+"</div></div></section>"}).join("");
  const pct=v=>n(v*100,1)+" %",count=d.events.mobs?.mobs;
  $("truth").innerHTML="<table><tr><th>Server</th><th class=n>Same world as vanilla</th><th class=n>Mobs that move</th><th class=n>Data to 100 players</th><th>Good to know</th></tr>"+all.map(s=>{const m=mid(s,"mobs","moved"),c=mid(s,"crowd","mbit_s");return `<tr><td>${esc(s.title)}</td><td class=n>${s.world?.same!=null?pct(s.world.same):"unknown"}</td><td class=n>${m===undefined?"unknown":n(m)}</td><td class=n>${c===undefined?"unknown":n(c)+" Mbit/s"}</td><td>${esc(s.note)}</td></tr>`}).join("")+"</table>";
  $("truthnote").textContent=`Vanilla's own row compares two starts of vanilla, so anything near it is as good as it gets. ${count?`The mobs that live around the spawn anyway are counted too, so more than ${n(count)} can move.`:""} Less data to the players can mean better packing, or that they are told less about each other.`;

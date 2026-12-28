@@ -171,12 +171,11 @@ fn play(args: &[String]) -> Result<String, String> {
     let mut beat = Vec::new();
     let mut longest = 0f64;
     for s in &seen {
-        if let [first, .., last] = &s.times[..] {
-            let real = (last.0 - first.0).as_secs_f64();
-            age.push((last.1 - first.1) as f64 / real);
-            beat.push(20.0 * (s.times.len() - 1) as f64 / real);
-            longest = s.times.windows(2).map(|w| (w[1].0 - w[0].0).as_secs_f64()).fold(longest, f64::max);
-        }
+        let times: Vec<_> = s.times.iter().map(|(at, age)| ((*at - started).as_secs_f64(), *age)).collect();
+        let (by_age, by_beat, gap) = pace(&times, took);
+        age.push(by_age);
+        beat.push(by_beat);
+        longest = longest.max(gap);
     }
     let mut joins: Vec<f64> = seen.iter().map(|s| s.join).filter(|j| *j > 0.0).collect();
     let most = |f: fn(&bot::Seen) -> usize| seen.iter().map(f).max().unwrap_or(0);
@@ -196,6 +195,18 @@ fn play(args: &[String]) -> Result<String, String> {
         seen.iter().map(|s| s.bytes).sum::<u64>() as f64 * 8e-6 / took,
         reasons.join(",")
     ))
+}
+
+/// Ticks a second by the world's age and by the time packets, and the longest wait for one, out of
+/// [(seconds since the start, world age)] in a window of `took` seconds.
+fn pace(times: &[(f64, i64)], took: f64) -> (f64, f64, f64) {
+    if let [first, .., last] = times {
+        let gap = times.windows(2).map(|w| w[1].0 - w[0].0).fold(0.0, f64::max);
+        return ((last.1 - first.1) as f64 / (last.0 - first.0), 20.0 * (times.len() - 1) as f64 / (last.0 - first.0), gap);
+    }
+    // It all but stood still. One packet stands for 20 ticks.
+    let rate = 20.0 * times.len() as f64 / took;
+    (rate, rate, times.first().map_or(took, |t| t.0.max(took - t.0)))
 }
 
 fn median(v: &mut [f64]) -> f64 {

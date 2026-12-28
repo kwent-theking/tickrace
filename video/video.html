@@ -39,7 +39,7 @@ function table(e,t,len,o){const k=5,rowH=112,X=60,Y0=250,w=1150,fin=o.fin,at=Mat
   const gx=X+100+width(NAME[r.id]+' ',5)+20,n=34;
   text(num(r.v,2),X+100+182*4,y+2,5,{a:'r',c:r.p<.5?GOLD:WHITE});
   for(let i=0;i<n;i++){const tt=at-(n-1-i)*.12;if(tt<0)continue;const h=Math.max(3,Math.round(smooth(r.s,tt,'cpu')/3*16)*3);g.fillStyle=`rgba(128,255,32,${.25+.6*i/n})`;g.fillRect(X+w-150-n*5-20+i*5,Math.round(y+76-h),4,h)}
-  const tps=Math.min(20,med(r.id,e,'tps_beat'));text(num(tps,tps<19.95?1:0),X+w,y+24,5,{a:'r',c:tps<19.5?'#ff5555':GREEN})}
+  const tps=Math.min(20,med(r.id,e,'tps_beat'));text(tps<1?'<1':num(tps,tps<19.95?1:0),X+w,y+24,5,{a:'r',c:tps<19.5?'#ff5555':GREEN})}
  g.restore()}
 // the game's own picture of the world from above, opened chunk by chunk as they reached the players. 32 pixels a chunk
 const MAPS={},LAND={};
@@ -66,6 +66,7 @@ async function setup(d){D=d;ORDER=ORDER.filter(id=>D.servers[id]);for(const[k,f]
  const LK=D.land.K,LL=D.land.L/LK;
  const plate=(id,x,y)=>{box(x+18,y+18,16*4+24+width(NAME[id],5)+20,84);icon(id,x+28,y+28,4);text(NAME[id],x+112,y+40,5)};
  const cr=[...ORDER].sort((a,b)=>med(a,'crowd','cpu_cores')-med(b,'crowd','cpu_cores')),mo=[...ORDER].sort((a,b)=>med(a,'mobs','cpu_cores')-med(b,'mobs','cpu_cores'));
+ const note=(s,up=0)=>{if(s){box(W-60-width(s,4)-20,H-74-up*64,width(s,4)+40,56,.5);text(s,W-60,H-62-up*64,4,{a:'r',c:'#e0e0e0'})}},broke=e=>ORDER.filter(id=>D.servers[id].failed?.[e]).map(id=>`${NAME[id]} failed in ${D.servers[id].failed[e]} of ${D.rounds} rounds`).join(', ');
  const same=ORDER.map(id=>(D.servers[id].world?.same??0)*100),known=ORDER.map((id,i)=>i).filter(i=>D.servers[ORDER[i]].world?.same!=null),N=ORDER.length,few=ORDER.map(id=>[NAME[id],med(id,'mobs','entities')]).filter(x=>x[1]<D.mobs).map(x=>x[0]+' had '+num(x[1])).join(', ');
  TL=[
  // the question
@@ -86,10 +87,10 @@ async function setup(d){D=d;ORDER=ORDER.filter(id=>D.servers[id]);for(const[k,f]
    text(num(cnt[i]),x+320,y+524,9,{a:'c',c:GREEN});bar('xp',x+47,y+606,3,cnt[i]/most)}
   grid();end>0?head('New land: race result',`Middle of ${D.rounds} races, after a warm-up`,'green',1):head('New land: '+num(real,1)+' s','24 players fly outwards. Real chunks, sped up '+num(LK,1)+'x','green',real/D.land.L)}],
  // 100 players
- [9,async t=>{g.drawImage(await film('crowd',t*60),0,0,W,H);boss('100 players',null,'blue',1);table('crowd',t,7,{fin:5.6});toast(cr[0],'Least CPU with 100 players',`${NAME[cr[0]]}: ${num(med(cr[0],'crowd','cpu_cores'),2)} cores`,t-6,2.7,W,220,6)}],
+ [9,async t=>{g.drawImage(await film('crowd',t*60),0,0,W,H);boss('100 players',null,'blue',1);table('crowd',t,7,{fin:5.6});toast(cr[0],'Least CPU with 100 players',`${NAME[cr[0]]}: ${num(med(cr[0],'crowd','cpu_cores'),2)} cores`,t-6,2.7,W,220,6);note(broke('crowd'))}],
  // 2,000 mobs
  [9,async t=>{g.drawImage(await film('mobs',t*60),0,0,W,H);boss('2,000 mobs',null,'red',1);table('mobs',t,7,{fin:5.6});toast(mo[0],'Least CPU with 2,000 mobs',`${NAME[mo[0]]}: ${num(med(mo[0],'mobs','cpu_cores'),2)} cores`,t-6,2.7,W,220,6);
-if(few){const s=few+' mobs: some kinds are missing';box(W-60-width(s,4)-20,H-74,width(s,4)+40,56,.5);text(s,W-60,H-62,4,{a:'r',c:'#e0e0e0'})}}],
+note(few&&few+' mobs: some kinds are missing');note(broke('mobs'),1)}],
  // the same world?
  [D.other?7.4:0,async t=>{const a=await film('world-a',t*60),b=await film('world-b',t*60);const x=Math.round(W*(t<1?1-.5*out3(t):.5+.32*Math.sin((t-1)*1.15)));g.drawImage(a,0,0,W,H);g.drawImage(b,x/W*b.width,0,(1-x/W)*b.width,b.height,x,0,W-x,H);g.fillStyle='#fff';g.fillRect(x-4,0,8,H);
   boss('Is it the same world?','Blocks that are the same as in vanilla','purple',1);box(x-60-width('Vanilla',7),300,width('Vanilla',7)+40,90);text('Vanilla',x-40,318,7,{a:'r'});box(x+20,300,width(NAME[D.other],7)+40,90);text(NAME[D.other],x+40,318,7);
