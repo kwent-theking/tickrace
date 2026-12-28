@@ -68,7 +68,9 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg xvfb mesa-vulkan-drivers libxkbcommon-x11-0 > /dev/null
+          sudo apt-get install -y -qq ffmpeg xvfb mesa-vulkan-drivers libxkbcommon-x11-0 python3-numpy \
+            > /dev/null
+          /usr/bin/python3 -c 'import numpy'
           npm install --no-save --no-package-lock --silent playwright-core@1.56.1
           df -h .
       - name: Film
@@ -78,7 +80,7 @@ jobs:
         timeout-minutes: 150
         env:
           CHROME: /usr/bin/google-chrome
-        run: python3 video/make.py
+        run: /usr/bin/python3 video/make.py
       - uses: actions/upload-artifact@v4
         if: steps.film.outcome == 'success'
         with:
