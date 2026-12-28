@@ -1,11 +1,15 @@
 """python3 -m unittest discover tests"""
 
+import argparse
+import contextlib
+import io
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from tickrace import cli, race
+from tickrace import cli, race, servers
 from tickrace.servers import set_toml
 
 
@@ -18,6 +22,31 @@ class Settings(unittest.TestCase):
     def test_missing_keys_and_sections_are_added(self):
         self.assertEqual(set_toml("[a]\nx = 1\n", "a", "y", 2), "[a]\ny = 2\nx = 1\n")
         self.assertEqual(set_toml("x = 1\n", "a.b", "y", 2), "x = 1\n\n[a.b]\ny = 2\n")
+
+
+class Builds(unittest.TestCase):
+    def test_a_replaced_pumpkin_nightly_counts_as_a_new_build(self):
+        def latest(uploaded):
+            release = {"tag_name": "nightly", "target_commitish": "master", "published_at": "2026-03-25T00:00:00Z",
+                       "assets": [{"name": "pumpkin-X64-v3-Linux", "browser_download_url": "u", "digest": "sha256:1",
+                                   "updated_at": uploaded}]}
+            with mock.patch.object(servers, "get_json", return_value=release):
+                return servers.PumpkinServer("work", None, "4G").latest()["build"]
+        self.assertEqual(latest("2026-12-27T04:10:36Z"), "nightly 2026-12-27 04:10")
+        self.assertNotEqual(latest("2026-12-27T04:10:36Z"), latest("2026-12-27T15:30:00Z"))
+
+    def test_only_a_new_build_starts_a_race(self):
+        def code(now):
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(cli, "newest", return_value={"a": now}), \
+                    contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                last = Path(d) / "latest.json"
+                last.write_text(json.dumps({"servers": {"a": {"build": "1"}}}))
+                with self.assertRaises(SystemExit) as end:
+                    cli.check(argparse.Namespace(last=str(last), work=d))
+            return end.exception.code
+        self.assertEqual(code({"build": "2"}), 0)
+        self.assertEqual(code({"build": "1"}), 3)
+        self.assertEqual(code({"error": "HTTPError"}), 3)
 
 
 class Results(unittest.TestCase):
