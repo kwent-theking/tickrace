@@ -64,6 +64,7 @@ def numbers(results, names, tapes, other):
     for name in names:
         server = results["servers"][name]
         data["servers"][name] = {k: server.get(k) for k in ("title", "results", "world")}
+        data["servers"][name]["failed"] = {e: sum("failed" in run for run in runs) for e, runs in server["runs"].items()}
         data["live"][name] = {}
         for event in ("crowd", "mobs"):
             run = json.loads((tapes / f"{name}-{event}/run.json").read_text())
