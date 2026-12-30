@@ -598,5 +598,107 @@
     "mobs.cpu_cores": 1.279
    }
   }
+ },
+ {
+  "date": "2026-12-30T10:54:34+00:00",
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "servers": {
+   "horizon": {
+    "build": "nightly-2026-12-29-fbf1ec3",
+    "start.playable_s": 3.035,
+    "start.ram_mb": 458,
+    "explore.chunks_per_s": 259.17,
+    "explore.tps_beat": 19.997,
+    "crowd.tps_beat": 19.999,
+    "crowd.cpu_cores": 0.5,
+    "crowd.ram_mb": 683,
+    "mobs.tps_beat": 20.001,
+    "mobs.cpu_cores": 0.377
+   },
+   "paper": {
+    "build": "26.4.1 #94",
+    "start.playable_s": 20.901,
+    "start.ram_mb": 1078,
+    "explore.chunks_per_s": 43.37,
+    "explore.tps_beat": 20.007,
+    "crowd.tps_beat": 19.189,
+    "crowd.cpu_cores": 2.447,
+    "crowd.ram_mb": 1871,
+    "mobs.tps_beat": 20.001,
+    "mobs.cpu_cores": 0.959
+   },
+   "purpur": {
+    "build": "26.4.1 #2670",
+    "start.playable_s": 20.881,
+    "start.ram_mb": 1273,
+    "explore.chunks_per_s": 41.57,
+    "explore.tps_beat": 20.013,
+    "crowd.tps_beat": 19.868,
+    "crowd.cpu_cores": 2.457,
+    "crowd.ram_mb": 1973,
+    "mobs.tps_beat": 19.999,
+    "mobs.cpu_cores": 0.927
+   },
+   "folia": {
+    "build": "26.3 #31",
+    "start.playable_s": 21.931,
+    "start.ram_mb": 1157,
+    "explore.chunks_per_s": 39.33,
+    "explore.tps_beat": 20.009,
+    "crowd.tps_beat": 20.004,
+    "crowd.cpu_cores": 1.125,
+    "crowd.ram_mb": 1724,
+    "mobs.tps_beat": 20.0,
+    "mobs.cpu_cores": 0.998
+   },
+   "fabric": {
+    "build": "26.4.1 loader 0.20.1, lithium mc26.4-0.27.1-fabric, c2me-fabric 0.4.2-alpha.0.175+26.4.1, ferrite-core 9.0.0-fabric",
+    "start.playable_s": 21.967,
+    "start.ram_mb": 1130,
+    "explore.chunks_per_s": 53.87,
+    "explore.tps_beat": 20.051,
+    "crowd.tps_beat": 20.877,
+    "crowd.cpu_cores": 2.727,
+    "crowd.ram_mb": 2192,
+    "mobs.tps_beat": 20.002,
+    "mobs.cpu_cores": 0.902
+   },
+   "pumpkin": {
+    "build": "nightly 2026-12-30 04:16",
+    "start.playable_s": 4.084,
+    "start.ram_mb": 258,
+    "explore.chunks_per_s": 91.87,
+    "explore.tps_beat": 20.001,
+    "crowd.tps_beat": 19.996,
+    "crowd.cpu_cores": 0.898,
+    "crowd.ram_mb": 527,
+    "mobs.tps_beat": 20.0,
+    "mobs.cpu_cores": 0.627
+   },
+   "steelmc": {
+    "build": "v0.17.4+mc26.3",
+    "start.playable_s": 2.631,
+    "start.ram_mb": 301,
+    "explore.chunks_per_s": 263.4,
+    "explore.tps_beat": 19.999,
+    "crowd.tps_beat": 20.0,
+    "crowd.cpu_cores": 0.881,
+    "crowd.ram_mb": 394,
+    "mobs.tps_beat": 20.001,
+    "mobs.cpu_cores": 0.664
+   },
+   "vanilla": {
+    "build": "26.4.1",
+    "start.playable_s": 20.447,
+    "start.ram_mb": 1170,
+    "explore.chunks_per_s": 43.47,
+    "explore.tps_beat": 20.006,
+    "crowd.tps_beat": 14.099,
+    "crowd.cpu_cores": 2.832,
+    "crowd.ram_mb": 1867,
+    "mobs.tps_beat": 17.798,
+    "mobs.cpu_cores": 1.27
+   }
+  }
  }
 ]
